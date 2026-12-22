@@ -1,0 +1,268 @@
+{
+  "refresh_minutes": 30,
+  "preferred_locations": [
+    "India"
+  ],
+  "port": 8765,
+  "search_terms": [
+    "VLSI",
+    "ASIC",
+    "physical design",
+    "RTL design",
+    "design verification",
+    "DFT",
+    "analog layout",
+    "static timing",
+    "SoC design",
+    "intern",
+    "internship",
+    "graduate engineer"
+  ],
+  "title_keywords": [
+    "vlsi",
+    "asic",
+    "rtl",
+    "soc",
+    "physical design",
+    "pd engineer",
+    "verification",
+    "dv engineer",
+    "dft",
+    "design for test",
+    "sta",
+    "timing",
+    "synthesis",
+    "place and route",
+    "pnr",
+    "layout",
+    "analog",
+    "mixed signal",
+    "mixed-signal",
+    "ams",
+    "circuit",
+    "silicon",
+    "chip",
+    "semiconductor",
+    "post-silicon",
+    "validation",
+    "fpga",
+    "cad",
+    "eda",
+    "logic design",
+    "hardware design",
+    "digital design",
+    "memory design",
+    "sram",
+    "standard cell",
+    "custom design",
+    "emulation",
+    "uvm",
+    "systemverilog",
+    "verilog",
+    "signoff",
+    "floorplan",
+    "power integrity",
+    "ip design",
+    "front end",
+    "frontend",
+    "back end",
+    "backend design",
+    "silicon design",
+    "cpu design",
+    "gpu design",
+    "hardware engineer",
+    "asic engineer",
+    "design engineer",
+    "product engineer",
+    "test engineer",
+    "characterization",
+    "process engineer",
+    "device engineer",
+    "tcad",
+    "packaging",
+    "serdes",
+    "phy"
+  ],
+  "exclude_keywords": [
+    "sales",
+    "marketing",
+    "recruiter",
+    "finance",
+    "legal",
+    "hr",
+    "accountant",
+    "devops",
+    "software engineer, web",
+    "frontend developer",
+    "react",
+    "data scientist",
+    "mba",
+    "accounting",
+    "procurement",
+    "paralegal",
+    "supply chain",
+    "talent acquisition"
+  ],
+  "sources": [
+    {
+      "type": "workday",
+      "company": "NVIDIA",
+      "tenant": "nvidia",
+      "wd": "wd5",
+      "site": "NVIDIAExternalCareerSite"
+    },
+    {
+      "type": "workday",
+      "company": "Intel",
+      "tenant": "intel",
+      "wd": "wd1",
+      "site": "External"
+    },
+    {
+      "type": "workday",
+      "company": "Marvell",
+      "tenant": "marvell",
+      "wd": "wd1",
+      "site": "MarvellCareers"
+    },
+    {
+      "type": "workday",
+      "company": "Analog Devices",
+      "tenant": "analogdevices",
+      "wd": "wd1",
+      "site": "External"
+    },
+    {
+      "type": "workday",
+      "company": "Cadence",
+      "tenant": "cadence",
+      "wd": "wd1",
+      "site": "External_Careers"
+    },
+    {
+      "type": "workday",
+      "company": "Broadcom",
+      "tenant": "broadcom",
+      "wd": "wd1",
+      "site": "External_Career"
+    },
+    {
+      "type": "workday",
+      "company": "GlobalFoundries",
+      "tenant": "globalfoundries",
+      "wd": "wd1",
+      "site": "External"
+    },
+    {
+      "type": "workday",
+      "company": "Micron",
+      "tenant": "micron",
+      "wd": "wd1",
+      "site": "External"
+    },
+    {
+      "type": "greenhouse",
+      "company": "Tenstorrent",
+      "token": "tenstorrent"
+    },
+    {
+      "type": "greenhouse",
+      "company": "Astera Labs",
+      "token": "asteralabs"
+    },
+    {
+      "type": "greenhouse",
+      "company": "SambaNova",
+      "token": "sambanovasystems"
+    },
+    {
+      "type": "greenhouse",
+      "company": "Lightmatter",
+      "token": "lightmatter"
+    },
+    {
+      "type": "ashby",
+      "company": "Etched",
+      "token": "etched"
+    },
+    {
+      "type": "workday",
+      "company": "Applied Materials",
+      "tenant": "amat",
+      "wd": "wd1",
+      "site": "External"
+    },
+    {
+      "type": "workday",
+      "company": "KLA",
+      "tenant": "kla",
+      "wd": "wd1",
+      "site": "Search"
+    },
+    {
+      "type": "workday",
+      "company": "Samsung Semiconductor",
+      "tenant": "sec",
+      "wd": "wd3",
+      "site": "Samsung_Careers"
+    },
+    {
+      "type": "workday",
+      "company": "HPE",
+      "tenant": "hpe",
+      "wd": "wd5",
+      "site": "Jobsathpe"
+    },
+    {
+      "type": "workday",
+      "company": "Lumentum",
+      "tenant": "lumentum",
+      "wd": "wd5",
+      "site": "LITE"
+    },
+    {
+      "type": "ashby",
+      "company": "Cerebras",
+      "token": "cerebras"
+    },
+    {
+      "type": "ashby",
+      "company": "Extropic",
+      "token": "extropic"
+    },
+    {
+      "type": "greenhouse",
+      "company": "FuriosaAI",
+      "token": "furiosaai"
+    },
+    {
+      "type": "greenhouse",
+      "company": "Baya Systems",
+      "token": "bayasystems"
+    },
+    {
+      "type": "greenhouse",
+      "company": "Efficient Computer",
+      "token": "efficientcomputer"
+    },
+    {
+      "type": "lever",
+      "company": "Eliyan",
+      "token": "eliyan"
+    }
+  ],
+  "email": {
+    "enabled": false,
+    "username": "",
+    "to": "",
+    "password": "",
+    "min_score": 60,
+    "locations": "",
+    "max_jobs": 30,
+    "smtp_host": "smtp.gmail.com",
+    "smtp_port": 587,
+    "instant": true,
+    "daily": true,
+    "daily_time": "09:00"
+  }
+}

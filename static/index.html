@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VLSI Job Hunter</title>
+<meta name="theme-color" content="#0b0e14">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{
+  --bg:#0b0e14; --panel:#121722; --panel2:#171d2b; --line:#232b3d; --text:#e6e9f0; --muted:#8b93a7;
+  --accent:#7c9cff; --accent2:#5eead4; --good:#34d399; --warn:#fbbf24; --bad:#f87171; --chip:#1d2535;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:14px}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:7px 12px}
+button:hover{border-color:#3a4560}
+button.primary{background:var(--accent);border-color:var(--accent);color:#0b0e14;font-weight:600}
+input,select,textarea{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+aside{background:var(--panel);border-right:1px solid var(--line);padding:20px 16px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;margin-bottom:22px}
+.logo{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#0b0e14;font-weight:800}
+.side-h{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:18px 6px 8px}
+.nav button{display:flex;justify-content:space-between;width:100%;border:none;background:none;padding:8px 10px;border-radius:8px;text-align:left;color:var(--muted)}
+.nav button.on,.nav button:hover{background:var(--panel2);color:var(--text)}
+.nav .n{font-size:12px;background:var(--chip);padding:1px 8px;border-radius:10px}
+.portal{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;text-decoration:none;color:var(--muted)}
+.portal:hover{background:var(--panel2);color:var(--text)}
+.portal i{width:8px;height:8px;border-radius:50%;background:var(--accent2);opacity:.7}
+main{padding:22px 28px;min-width:0}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top h1{font-size:20px;margin:0;flex:1;min-width:200px}
+.live{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2s infinite}
+.dot.busy{background:var(--warn)}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat b{display:block;font-size:24px;margin-top:4px}
+.stat span{color:var(--muted);font-size:12px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.filters input[type=search]{flex:1;min-width:220px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.chip{background:var(--chip);border:1px solid transparent;border-radius:20px;padding:5px 12px;font-size:12px;color:var(--muted)}
+.chip.on{border-color:var(--accent);color:var(--text);background:#1f2a48}
+.list{display:flex;flex-direction:column;gap:8px}
+.job{display:grid;grid-template-columns:22px 44px 1fr auto auto;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;transition:border-color .15s}
+.job:hover{border-color:#34405c}
+.job.isnew{border-left:3px solid var(--accent2)}
+.av{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:15px;color:#0b0e14}
+.jt{font-weight:600;font-size:15px;text-decoration:none}
+.jt:hover{color:var(--accent)}
+.meta{color:var(--muted);font-size:12.5px;margin-top:4px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tag{font-size:11px;padding:2px 8px;border-radius:10px;background:var(--chip);color:var(--muted)}
+.tag.intern{background:rgba(94,234,212,.12);color:var(--accent2)}
+.tag.grad{background:rgba(124,156,255,.14);color:var(--accent)}
+.tag.senior{background:rgba(248,113,113,.1);color:#f9a8a8}
+.tag.new{background:var(--accent2);color:#0b0e14;font-weight:700}
+.fit{font-size:12px;font-weight:700;padding:3px 8px;border-radius:8px}
+.acts{display:flex;gap:6px;align-items:center}
+.ib{width:34px;height:34px;padding:0;display:grid;place-items:center;font-size:15px}
+.ib.on-saved{color:var(--warn);border-color:var(--warn)}
+.ib.on-applied{color:var(--good);border-color:var(--good)}
+.empty{text-align:center;color:var(--muted);padding:60px 0}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:10}
+.modal.show{display:flex}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;width:min(760px,94vw);max-height:88vh;overflow:auto;padding:22px}
+.box h2{margin:0 0 14px;font-size:18px}
+.box label{display:block;color:var(--muted);font-size:12px;margin:14px 0 6px}
+.box textarea{width:100%;min-height:90px;font-family:Consolas,monospace;font-size:12.5px}
+.srcrow{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.ok{color:var(--good)} .err{color:var(--bad)}
+.progress{height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));position:fixed;top:0;left:0;width:0;transition:width .4s}
+.more{margin:14px auto;display:block}
+.side{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.pill{font-size:12px;padding:3px 10px;border-radius:9px;white-space:nowrap;border:1px solid transparent}
+.pill.muted{color:var(--muted);background:var(--chip)}
+.pill.good{color:#34d399;background:rgba(52,211,153,.12)}
+.pill.mid{color:#fbbf24;background:rgba(251,191,36,.12)}
+.pill.bad{color:#fca5a5;background:rgba(248,113,113,.12);border-color:rgba(248,113,113,.25)}
+.pill.wfh{color:#7dd3fc;background:rgba(56,189,248,.14);font-weight:600}
+.pill.hyb{color:#a5b4fc;background:rgba(129,140,248,.14)}
+.pill.pay{color:#e9d5ff;background:rgba(168,85,247,.14);font-weight:600}
+@media (max-width:1000px){.job{grid-template-columns:22px 44px 1fr auto}.side{grid-column:3/5;order:5;flex-direction:row;justify-content:flex-start}}
+.pick{width:18px;height:18px;accent-color:var(--accent);cursor:pointer;margin:0}
+.job.sel{border-color:var(--accent);background:#151c2e}
+.selbar{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(140%);transition:transform .25s;z-index:5;
+  display:flex;gap:10px;align-items:center;background:#1a2235;border:1px solid #33405e;border-radius:14px;padding:10px 12px 10px 18px;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.selbar.show{transform:translateX(-50%) translateY(0)}
+.selbar b{font-size:15px}
+.selbar button,.selbar b{white-space:nowrap}
+@media (max-width:700px){.apply-body{grid-template-columns:1fr}.apply-body>div+div{border-left:none;border-top:1px solid var(--line)}}
+.apply-box{width:min(1180px,96vw);height:min(860px,92vh);display:flex;flex-direction:column;padding:0;overflow:hidden}
+.apply-head{display:flex;align-items:center;gap:14px;padding:16px 22px;border-bottom:1px solid var(--line)}
+.apply-body{display:grid;grid-template-columns:1.25fr 1fr;gap:0;flex:1;min-height:0}
+.apply-body>div{overflow:auto;padding:18px 22px}
+.apply-body>div+div{border-left:1px solid var(--line);background:#0f1420}
+.steps{height:4px;background:var(--chip);border-radius:4px;overflow:hidden;flex:1;max-width:260px}
+.steps i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.field{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
+.field span{color:var(--muted);font-size:12px;width:34%;max-width:130px;flex:none}
+.field div{flex:1;min-width:0;font-size:13px;white-space:pre-wrap;word-break:break-word;max-height:90px;overflow:auto}
+.cp{padding:3px 9px;font-size:12px;flex:none}
+.cp.done{border-color:var(--good);color:var(--good)}
+.apply-foot{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:14px 22px;border-top:1px solid var(--line)}
+.tip{background:rgba(124,156,255,.08);border:1px solid rgba(124,156,255,.25);border-radius:10px;padding:10px 12px;font-size:12.5px;color:#c7d2fe;margin:12px 0}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.pgrid .full{grid-column:1/-1}
+.pgrid input,.pgrid textarea{width:100%}
+.emailbox{margin-top:16px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+.emailbox input{width:100%;background:var(--bg)}
+.emailbox input[type=checkbox]{width:auto}
+.emailmodes{margin:6px 0 4px}
+.emailmodes label{color:var(--text);margin:10px 0 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media (max-width:900px){.app{grid-template-columns:1fr}aside{position:static;height:auto}.stats{grid-template-columns:repeat(2,1fr)}}
+.menubtn{display:none;margin-left:auto;padding:5px 10px;font-size:13px}
+.onlyCloud{display:none} body.cloud .onlyCloud{display:inline} body.cloud .onlyLocal{display:none}
+@media (max-width:700px){
+  body{font-size:13.5px}
+  aside{padding:12px 12px 6px;border-right:none;border-bottom:1px solid var(--line)}
+  .brand{margin-bottom:8px}
+  .menubtn{display:inline-block}
+  aside .side-h, aside > div:not(.brand):not(#nav), aside .nav:not(#nav){display:none}
+  body.menu-open aside .side-h, body.menu-open aside > div, body.menu-open aside .nav{display:block}
+  #nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+  #nav button{flex:none;width:auto;background:var(--panel2);border-radius:18px;padding:6px 12px;gap:8px}
+  main{padding:14px 12px 90px}
+  .top h1{font-size:17px;min-width:0}
+  .live{width:100%;order:3;font-size:12px}
+  .top button{padding:6px 10px;font-size:12.5px}
+  .stats{gap:8px;margin:12px 0}.stat{padding:10px 12px}.stat b{font-size:20px}
+  .filters select,.filters input[type=search]{flex:1 1 45%;min-width:0}
+  .job{grid-template-columns:22px 1fr auto;gap:10px;padding:12px}
+  .job .av{display:none}
+  .job .side{grid-column:2/4;order:5;flex-direction:row;flex-wrap:wrap;justify-content:flex-start}
+  .acts{flex-direction:column;gap:5px}.acts .fit{font-size:11px}
+  .ib{width:32px;height:32px}
+  .jt{font-size:14px}
+  .selbar{left:10px;right:10px;transform:translateY(140%);bottom:12px;padding:8px 10px;gap:6px}
+  .selbar.show{transform:translateY(0)}
+  .selbar button{padding:6px 8px;font-size:12.5px}
+  .apply-box{width:100vw;height:100vh;max-height:100vh;border-radius:0}
+  .apply-foot{flex-wrap:wrap;gap:6px}.apply-foot>div{flex-wrap:wrap}
+  .pgrid,.grid2{grid-template-columns:1fr}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-bottom:10px}
+  .chip{flex:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="bar"></div>
+<div class="app">
+  <aside>
+    <div class="brand"><div class="logo">V</div>VLSI Job Hunter
+      <button class="menubtn" onclick="document.body.classList.toggle('menu-open')">☰ Menu</button></div>
+    <div class="side-h">Views</div>
+    <div class="nav" id="nav"></div>
+    <div class="side-h">🎓 Fresher jobs in India</div>
+    <div id="fresherLinks"></div>
+    <div class="side-h">🏠 Work-from-home searches</div>
+    <div id="wfhLinks"></div>
+    <div class="side-h">🏢 Companies hiring VLSI freshers</div>
+    <div id="fresherCos"></div>
+    <div class="side-h">Search other portals</div>
+    <div id="portals"></div>
+    <div class="side-h">Tools</div>
+    <div class="nav">
+      <button onclick="openSources()">Source health <span class="n" id="srcBadge">–</span></button>
+      <button onclick="openSettings()">Settings</button>
+      <button onclick="openProfile()">My profile (for applying)</button>
+      <button onclick="exportCsv()">Export CSV</button>
+    </div>
+  </aside>
+  <main>
+    <div class="top">
+      <h1 id="title">All matches</h1>
+      <div class="live"><span class="dot" id="dot"></span><span id="liveText">Connecting…</span></div>
+      <button onclick="selectShown()" title="Select every job in the current list (max 50)">☐ Select shown</button>
+      <button onclick="markSeen()">Mark all seen</button>
+      <button class="primary" onclick="refreshNow()"><span class="onlyLocal">Refresh now</span><span class="onlyCloud">Reload</span></button>
+    </div>
+    <div class="stats">
+      <div class="stat"><span>Relevant roles</span><b id="sTotal">0</b></div>
+      <div class="stat"><span>New, not seen yet</span><b id="sNew" style="color:var(--accent2)">0</b></div>
+      <div class="stat"><span>Internships + new grad</span><b id="sIntern">0</b></div>
+      <div class="stat"><span>Saved · Applied</span><b id="sTrack">0</b></div>
+    </div>
+    <div class="filters">
+      <input type="search" id="q" placeholder="Search title, company, location…  (e.g. physical design bangalore)">
+      <select id="fCompany"><option value="">All companies</option></select>
+      <select id="fLevel">
+        <option value="">All levels</option><option>Internship</option><option>Entry / New Grad</option>
+        <option>Mid / Unspecified</option><option>Senior</option>
+      </select>
+      <select id="fExp" title="Years of experience the job asks for">
+        <option value="">Any experience</option>
+        <option value="fresh">Fresher-friendly (internships, 0–2 yrs, or not stated)</option>
+        <option value="strict">Internships + jobs stating 0–2 yrs</option>
+        <option value="no5">Hide 5+ yrs</option>
+      </select>
+      <select id="fSort">
+        <option value="fit">Sort: best fit</option><option value="new">Sort: newest found</option><option value="posted">Sort: posted date</option>
+        <option value="pay">Sort: highest pay</option><option value="exp">Sort: least experience</option>
+      </select>
+      <label style="display:flex;gap:6px;align-items:center;color:var(--muted);font-size:13px"><input type="checkbox" id="fPay"> Pay listed only</label>
+    </div>
+    <div class="chips" id="locChips"></div>
+    <div class="chips" id="catChips"></div>
+    <div class="list" id="list"></div>
+    <div class="selbar" id="selbar">
+      <b id="selN">0 selected</b>
+      <button onclick="clearSel()">Clear</button>
+      <button onclick="bulk('saved')">★ Save all</button>
+      <button class="primary" onclick="startApply()">Apply to selected →</button>
+    </div>
+    <button class="more" id="more" onclick="limit+=60;render()">Show more</button>
+  </main>
+</div>
+
+<div class="modal" id="mSettings"><div class="box">
+  <h2>Settings</h2>
+  <label>Auto-refresh every (minutes, minimum 5)</label>
+  <input type="number" id="cfgMin" min="5" style="width:120px">
+  <label>Preferred locations: extra searches target these (comma separated, e.g. India, Singapore)</label>
+  <input id="cfgLoc" style="width:100%">
+  <label><input type="checkbox" id="cfgNotify"> Desktop notification + sound when new jobs appear</label>
+
+  <div class="emailbox">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <b>📧 Email alerts</b>
+      <label style="margin:0;color:var(--text)"><input type="checkbox" id="emOn"> Turn on email</label>
+    </div>
+    <div class="emailmodes">
+      <label><input type="checkbox" id="emInstant"> <b>Instant alerts</b>: one email after each scan that finds new jobs</label>
+      <label><input type="checkbox" id="emDaily"> <b>Daily summary</b> every day at
+        <input type="time" id="emDailyTime" style="width:auto;padding:4px 8px;margin-left:4px"></label>
+      <div style="font-size:12px;color:var(--muted);margin:2px 0 0 22px">Last 24 hours: best new matches, internships &amp; new-grad roles, saved jobs you haven't applied to, and counts by company and area.</div>
+      <div style="display:flex;gap:8px;margin:10px 0 0 22px;align-items:center">
+        <a href="/daily_preview" target="_blank" rel="noopener"><button type="button">Preview summary</button></a>
+        <button type="button" onclick="dailyNow()">Save &amp; send summary now</button>
+      </div>
+    </div>
+    <div class="grid2">
+      <div><label>Your Gmail address (sends the alert)</label><input id="emUser" type="email" placeholder="you@gmail.com"></div>
+      <div><label>Send alerts to</label><input id="emTo" type="email" placeholder="you@gmail.com"></div>
+      <div><label>Gmail app password <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener" style="color:var(--accent)">(create one)</a></label>
+        <input id="emPass" type="password" autocomplete="new-password" placeholder="16-letter app password"></div>
+      <div><label>Only email jobs with fit at least (%)</label><input id="emMin" type="number" min="0" max="99"></div>
+      <div><label>Only these locations (optional, comma separated)</label><input id="emLoc" placeholder="e.g. india, bengaluru, hyderabad"></div>
+      <div><label>Max jobs per email</label><input id="emMax" type="number" min="1" max="100"></div>
+      <div><label>SMTP server</label><input id="emHost"></div>
+      <div><label>SMTP port</label><input id="emPort" type="number"></div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;margin-top:12px">
+      <button onclick="testEmail()">Save & send test email</button><span id="emMsg" style="font-size:12.5px;color:var(--muted)"></span>
+    </div>
+  </div>
+
+  <label>Search terms sent to Workday career sites (one per line)</label>
+  <textarea id="cfgTerms"></textarea>
+  <label>Title keywords: a job is kept only if its title contains one (one per line)</label>
+  <textarea id="cfgKw"></textarea>
+  <label>Exclude keywords (one per line)</label>
+  <textarea id="cfgEx"></textarea>
+  <label>Companies / sources (JSON). Types: workday, greenhouse, lever, ashby</label>
+  <textarea id="cfgSrc" style="min-height:220px"></textarea>
+  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px">
+    <button onclick="closeM()">Cancel</button><button class="primary" onclick="saveSettings()">Save & refresh</button>
+  </div>
+</div></div>
+
+
+<div class="modal" id="mProfile" style="z-index:12"><div class="box" style="width:min(860px,95vw)">
+  <h2>My profile</h2>
+  <div style="color:var(--muted);font-size:12.5px;margin-top:-6px">Filled in once and saved only on this computer (profile.json). The apply screen shows these next to each application with copy buttons.</div>
+  <div class="pgrid" id="pForm"></div>
+  <label>Cover letter template. Placeholders: {company} {title} {location} {area_line} {name} {degree} {college} {grad_year} {skills} {top_project} {availability}</label>
+  <textarea id="p_cover_template" style="min-height:200px;font-family:inherit;font-size:13px"></textarea>
+  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px">
+    <button onclick="$('mProfile').classList.remove('show')">Cancel</button><button class="primary" onclick="saveProfile()">Save profile</button>
+  </div>
+</div></div>
+
+<div class="modal" id="mApply"><div class="box apply-box">
+  <div class="apply-head">
+    <b style="font-size:16px">Apply assistant</b>
+    <span id="apStep" style="color:var(--muted)"></span>
+    <div class="steps"><i id="apBar"></i></div>
+    <span style="flex:1"></span>
+    <button onclick="endApply()">Close</button>
+  </div>
+  <div class="apply-body">
+    <div id="apLeft"></div>
+    <div id="apRight"></div>
+  </div>
+  <div class="apply-foot" id="apFoot">
+    <button onclick="apMove(-1)">← Back</button>
+    <div style="display:flex;gap:8px">
+      <button onclick="apDecide('hidden')" title="Hide this job, it isn't a fit">Not a fit (hide)</button>
+      <button onclick="apDecide('skip')">Skip for now</button>
+      <button class="primary" onclick="apDecide('applied')">✓ I submitted it, next</button>
+    </div>
+  </div>
+</div></div>
+
+<div class="modal" id="mSources"><div class="box">
+  <h2>Source health</h2><div id="srcList"></div>
+  <div style="text-align:right;margin-top:16px"><button onclick="closeM()">Close</button></div>
+</div></div>
+
+<script>
+const $ = id => document.getElementById(id);
+let jobs = [], status = {}, view = 'all', loc = '', cat = '', limit = 60, knownNew = null;
+const notifyOn = () => localStorage.getItem('notify') !== 'off';
+
+const VIEWS = [
+  ['all','All matches', j => j.status !== 'hidden'],
+  ['new','New', j => j.status === 'new'],
+  ['entry','Internships & new grad', j => j.status !== 'hidden' && (j.level === 'Internship' || j.level === 'Entry / New Grad')],
+  ['india','India', j => j.status !== 'hidden' && /india|bengaluru|bangalore|hyderabad|noida|pune|chennai|delhi|gurgaon|gurugram|ahmedabad|kochi/i.test(j.location)],
+  ['remote','🏠 Remote / WFH', j => j.status !== 'hidden' && (j.workplace === 'Remote' || j.workplace === 'Hybrid')],
+  ['saved','Saved', j => j.status === 'saved'],
+  ['applied','Applied', j => j.status === 'applied'],
+  ['hidden','Hidden', j => j.status === 'hidden'],
+];
+const LOCS = [['','Anywhere'],['india|bengaluru|bangalore|hyderabad|noida|pune|chennai|delhi|gurgaon|gurugram|ahmedabad|kochi','India'],['bengaluru|bangalore','Bengaluru'],['hyderabad','Hyderabad'],['noida|delhi|gurgaon|gurugram','NCR'],['pune','Pune'],['chennai','Chennai'],['united states|\\bus\\b|usa|, ca|california|texas|oregon','USA'],['remote','Remote']];
+
+const FRESHER_LINKS = [
+  ['LinkedIn · VLSI fresher / trainee','https://www.linkedin.com/jobs/search/?keywords=%22VLSI%22%20AND%20(fresher%20OR%20trainee%20OR%20%22graduate%20engineer%22%20OR%20%22entry%20level%22)&location=India&f_E=1%2C2&sortBy=DD'],
+  ['LinkedIn · Design verification (entry)','https://www.linkedin.com/jobs/search/?keywords=%22design%20verification%22&location=India&f_E=1%2C2&sortBy=DD'],
+  ['LinkedIn · Physical design (entry)','https://www.linkedin.com/jobs/search/?keywords=%22physical%20design%22&location=India&f_E=1%2C2&sortBy=DD'],
+  ['Naukri · VLSI 0–1 yrs','https://www.naukri.com/vlsi-fresher-jobs?experience=0'],
+  ['Naukri · Graduate engineer trainee VLSI','https://www.naukri.com/graduate-engineer-trainee-vlsi-jobs?experience=0'],
+  ['Indeed · VLSI fresher','https://in.indeed.com/jobs?q=VLSI+fresher&sort=date'],
+  ['Internshala · VLSI internships','https://internshala.com/internships/keywords-vlsi/'],
+  ['C-DAC openings (govt)','https://www.cdac.in/index.aspx?id=current_jobs'],
+  ['SCL Mohali (govt fab)','https://www.scl.gov.in/'],
+];
+const WFH_LINKS = [
+  ['LinkedIn · Remote VLSI (India)','https://www.linkedin.com/jobs/search/?keywords=VLSI%20OR%20ASIC%20OR%20%22design%20verification%22%20OR%20FPGA&location=India&f_WT=2&sortBy=DD'],
+  ['LinkedIn · Hybrid VLSI (India)','https://www.linkedin.com/jobs/search/?keywords=VLSI%20OR%20ASIC%20OR%20%22design%20verification%22&location=India&f_WT=3&sortBy=DD'],
+  ['LinkedIn · Remote, worldwide','https://www.linkedin.com/jobs/search/?keywords=%22design%20verification%22%20OR%20FPGA%20OR%20%22ASIC%22&location=Worldwide&f_WT=2&sortBy=DD'],
+  ['Naukri · VLSI work from home','https://www.naukri.com/vlsi-jobs?wfhType=2'],
+  ['Indeed · Remote VLSI','https://in.indeed.com/jobs?q=VLSI&sc=0kf%3Aattr%28DSQF7%29%3B&sort=date'],
+  ['Wellfound · Remote hardware','https://wellfound.com/role/r/hardware-engineer'],
+];
+const FRESHER_COS = [
+  ['Tata Electronics (fab & OSAT)','https://www.tataelectronics.com/careers/'],
+  ['Tessolve','https://www.tessolve.com/careers/'],
+  ['eInfochips','https://www.einfochips.com/careers/'],
+  ['MosChip','https://moschip.com/careers/'],
+  ['Mirafra','https://mirafra.com/careers/'],
+  ['L&T Technology Services','https://www.ltts.com/careers'],
+  ['HCLTech','https://www.hcltech.com/careers'],
+  ['Wipro','https://careers.wipro.com/'],
+  ['Cyient','https://www.cyient.com/careers'],
+  ['Quest Global','https://www.quest-global.com/careers/'],
+  ['Tata Elxsi','https://www.tataelxsi.com/careers'],
+  ['Sasken','https://www.sasken.com/careers'],
+  ['Truechip','https://www.truechip.net/careers'],
+  ['Signoff Semiconductors','https://www.signoffsemi.com/careers/'],
+  ['Ignitarium','https://ignitarium.com/careers/'],
+  ['Alphawave Semi','https://www.alphawavesemi.com/careers/'],
+  ['Mindgrove (RISC-V startup)','https://www.mindgrovetech.in/careers'],
+];
+const PORTALS = [
+  ['LinkedIn · VLSI (24h)','https://www.linkedin.com/jobs/search/?keywords=VLSI%20OR%20%22physical%20design%22%20OR%20ASIC&location=India&f_TPR=r86400&sortBy=DD'],
+  ['LinkedIn · Internships','https://www.linkedin.com/jobs/search/?keywords=VLSI%20intern&location=India&f_E=1&sortBy=DD'],
+  ['Naukri · VLSI fresher','https://www.naukri.com/vlsi-jobs?experience=0'],
+  ['Indeed India','https://in.indeed.com/jobs?q=VLSI&sort=date&fromage=3'],
+  ['Internshala','https://internshala.com/internships/keywords-vlsi/'],
+  ['Foundit','https://www.foundit.in/srp/results?query=vlsi&experienceRanges=0~2'],
+  ['Glassdoor','https://www.glassdoor.co.in/Job/india-vlsi-jobs-SRCH_IL.0,5_IN115_KO6,10.htm?sortBy=date_desc'],
+  ['Wellfound (startups)','https://wellfound.com/role/l/hardware-engineer/india'],
+  ['Google Jobs','https://www.google.com/search?q=VLSI+fresher+jobs+india&ibp=htl;jobs'],
+  ['Qualcomm careers','https://careers.qualcomm.com/careers?query=VLSI&location=India'],
+  ['Texas Instruments','https://careers.ti.com/en/sites/CX/jobs?keyword=design'],
+  ['Synopsys careers','https://careers.synopsys.com/search-jobs/India'],
+  ['AMD careers','https://careers.amd.com/careers-home/jobs?keywords=design&location=India'],
+  ['Arm careers','https://careers.arm.com/search-jobs/India'],
+  ['Samsung Semiconductor','https://www.samsung.com/semiconductor/about-us/careers/'],
+];
+
+function avatarColor(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return `hsl(${h} 70% 68%)`}
+function fitColor(s){return s>=75?'background:rgba(52,211,153,.15);color:#34d399':s>=55?'background:rgba(251,191,36,.13);color:#fbbf24':'background:var(--chip);color:var(--muted)'}
+function ago(iso){if(!iso)return'';const d=(Date.now()-new Date(iso))/1000;if(d<90)return'just now';if(d<3600)return Math.round(d/60)+'m ago';if(d<86400)return Math.round(d/3600)+'h ago';return Math.round(d/86400)+'d ago'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function buildSide(){
+  const link = ([n,u])=>`<a class="portal" target="_blank" rel="noopener" href="${u}"><i></i>${n}</a>`;
+  $('fresherLinks').innerHTML = FRESHER_LINKS.map(link).join('');
+  $('fresherCos').innerHTML = FRESHER_COS.map(link).join('');
+  $('wfhLinks').innerHTML = WFH_LINKS.map(link).join('');
+  $('portals').innerHTML = PORTALS.map(([n,u])=>`<a class="portal" target="_blank" rel="noopener" href="${u}"><i></i>${n}</a>`).join('');
+  $('locChips').innerHTML = LOCS.map(([v,n])=>`<button class="chip ${v===loc?'on':''}" onclick="loc='${v.replace(/\\/g,'\\\\')}';limit=60;render()">${n}</button>`).join('');
+}
+
+function filtered(){
+  const viewFn = VIEWS.find(v=>v[0]===view)[2];
+  const q = $('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const co = $('fCompany').value, lv = $('fLevel').value, ex = $('fExp').value, payOnly = $('fPay').checked;
+  const locRe = loc ? new RegExp(loc,'i') : null;
+  let r = jobs.filter(j => viewFn(j)
+    && (!co || j.company===co) && (!lv || j.level===lv) && (!cat || j.category===cat)
+    && (!locRe || locRe.test(j.location) || (loc==='remote' && (j.workplace==='Remote'||j.workplace==='Hybrid')))
+    && expOk(j, ex) && (!payOnly || j.pay)
+    && q.every(w => (j.title+' '+j.company+' '+j.location+' '+j.category).toLowerCase().includes(w)));
+  const s = $('fSort').value;
+  r.sort(s==='fit' ? (a,b)=>b.score-a.score || b.first_seen.localeCompare(a.first_seen)
+       : s==='new' ? (a,b)=>b.first_seen.localeCompare(a.first_seen) || b.score-a.score
+       : s==='pay' ? (a,b)=>payTop(b)-payTop(a) || b.score-a.score
+       : s==='exp' ? (a,b)=>(a.exp_min??99)-(b.exp_min??99) || b.score-a.score
+       : (a,b)=>(b.posted||'').localeCompare(a.posted||''));
+  return r;
+}
+
+function render(){
+  buildSide();
+  $('nav').innerHTML = VIEWS.map(([k,n,f])=>`<button class="${k===view?'on':''}" onclick="view='${k}';limit=60;render()">${n}<span class="n">${jobs.filter(f).length}</span></button>`).join('');
+  $('title').textContent = VIEWS.find(v=>v[0]===view)[1];
+  const vis = jobs.filter(j=>j.status!=='hidden');
+  $('sTotal').textContent = vis.length;
+  $('sNew').textContent = jobs.filter(j=>j.status==='new').length;
+  $('sIntern').textContent = vis.filter(j=>j.level==='Internship'||j.level==='Entry / New Grad').length;
+  $('sTrack').textContent = `${jobs.filter(j=>j.status==='saved').length} · ${jobs.filter(j=>j.status==='applied').length}`;
+  const cats = {}; vis.forEach(j=>cats[j.category]=(cats[j.category]||0)+1);
+  $('catChips').innerHTML = `<button class="chip ${!cat?'on':''}" onclick="cat='';render()">All areas</button>` +
+    Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`<button class="chip ${c===cat?'on':''}" onclick="cat='${esc(c)}';limit=60;render()">${esc(c)} · ${n}</button>`).join('');
+  const r = filtered();
+  $('list').innerHTML = r.length ? r.slice(0,limit).map(card).join('') :
+    `<div class="empty">${status.running && !jobs.length ? 'First scan in progress — results appear as each company finishes…' : 'No jobs match these filters.'}</div>`;
+  $('more').style.display = r.length>limit ? 'block' : 'none';
+  const n = jobs.filter(j=>j.status==='new').length;
+  document.title = (n?`(${n}) `:'') + 'VLSI Job Hunter';
+  updSel();
+}
+
+function expOk(j, ex){
+  if(!ex || j.level==='Internship') return true;   // internships never need work experience
+  const m = j.exp_min;
+  if(ex==='fresh') return m==null || m<=2;
+  if(ex==='strict') return m!=null && m<=2;
+  if(ex==='no5') return m==null || m<5;
+  return true;
+}
+function payTop(j){
+  if(!j.pay) return -1;
+  const nums = [...j.pay.matchAll(/([\d.]+)\s*([KL])?/g)].map(m=>parseFloat(m[1])*(m[2]==='K'?1000:m[2]==='L'?100000/85:1));
+  const v = Math.max(...nums, 0);
+  return /\/hr/.test(j.pay) ? v*2080 : v;   // hourly -> rough yearly, rupees -> rough dollars, just for sorting
+}
+function expPill(j){
+  const m = j.exp_min, x = j.exp_max;
+  if(j.level==='Internship' && m==null) return `<span class="pill good" title="Internships are for students and fresh graduates">🎓 For students</span>`;
+  if(!j.details_at) return `<span class="pill muted" title="This job's description hasn't been read yet. It will be on a later scan.">⏳ Exp: checking…</span>`;
+  if(m==null) return j.level==='Internship' ? `<span class="pill good">🎓 For students</span>` : `<span class="pill muted" title="The description doesn't state years of experience">Exp not stated</span>`;
+  const txt = x!=null ? `${m}–${x} yrs` : `${m}+ yrs`;
+  const cls = m<=1 ? 'good' : m===2 ? 'mid' : 'bad';
+  const tip = m>=3 ? 'This job asks for experience, so it is hard to get as a fresher' : 'Years of experience the job asks for';
+  return `<span class="pill ${cls}" title="${tip}">🧑‍💻 ${txt} exp</span>`;
+}
+function wpPill(j){
+  if(j.workplace==='Remote') return `<span class="pill wfh" title="Work from home">🏠 Remote</span>`;
+  if(j.workplace==='Hybrid') return `<span class="pill hyb" title="Some days at home, some in the office">🏠🏢 Hybrid</span>`;
+  return '';
+}
+function payPill(j){
+  if(j.pay) return `<span class="pill pay" title="Pay range posted by the company">💰 ${esc(j.pay)}</span>`;
+  if(!j.details_at) return '';
+  return `<span class="pill muted" title="${j.details_at?'The company did not post a pay range (common for India roles)':'Not checked yet'}">Pay not listed</span>`;
+}
+function card(j){
+  const lvlCls = j.level==='Internship'?'intern':j.level==='Entry / New Grad'?'grad':j.level==='Senior'?'senior':'';
+  const sel = selected.has(j.id);
+  return `<div class="job ${j.status==='new'?'isnew':''} ${sel?'sel':''}">
+    <input type="checkbox" class="pick" title="Select for applying" ${sel?'checked':''} onchange="toggleSel('${esc(j.id)}')">
+    <div class="av" style="background:${avatarColor(j.company)}">${esc(j.company.slice(0,2).toUpperCase())}</div>
+    <div style="min-width:0">
+      <a class="jt" href="${esc(j.url)}" target="_blank" rel="noopener" onclick="setStatus('${esc(j.id)}', null, true)">${esc(j.title)}</a>
+      <div class="meta">
+        ${j.status==='new'?'<span class="tag new">NEW</span>':''}
+        <b style="color:var(--text);font-weight:500">${esc(j.company)}</b>
+        <span>📍 ${esc(j.location||'—')}</span>
+        <span class="tag ${lvlCls}">${esc(j.level)}</span>
+        <span class="tag">${esc(j.category)}</span>
+        <span title="Date posted">🗓 ${esc(j.posted||'?')}</span>
+        <span title="When this app first found it">found ${ago(j.first_seen)}</span>
+        ${j.status==='applied'&&j.applied_at?`<span class="tag" style="background:rgba(52,211,153,.12);color:var(--good)">applied ${ago(j.applied_at)}</span>`:''}
+      </div>
+    </div>
+    <div class="side">${wpPill(j)}${expPill(j)}${payPill(j)}</div>
+    <div class="acts">
+      <span class="fit" style="${fitColor(j.score)}" title="How well the title fits a fresh VLSI M.Tech">${j.score}% fit</span>
+      <button class="ib ${j.status==='saved'?'on-saved':''}" title="Save" onclick="setStatus('${esc(j.id)}','${j.status==='saved'?'seen':'saved'}')">★</button>
+      <button class="ib ${j.status==='applied'?'on-applied':''}" title="Mark applied" onclick="setStatus('${esc(j.id)}','${j.status==='applied'?'seen':'applied'}')">✓</button>
+      <button class="ib" title="${j.status==='hidden'?'Unhide':'Hide'}" onclick="setStatus('${esc(j.id)}','${j.status==='hidden'?'seen':'hidden'}')">${j.status==='hidden'?'↺':'✕'}</button>
+    </div>
+  </div>`;
+}
+
+async function api(p, body){
+  if(window.CLOUD) return window.CLOUD(p, body);
+  const r = await fetch(p, body===undefined ? {} : {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  return r.json();
+}
+async function setStatus(id, s, onlyIfNew){
+  const j = jobs.find(x=>x.id===id); if(!j) return;
+  if(onlyIfNew){ if(j.status!=='new') return; s='seen'; }
+  j.status = s; render(); await api('/api/job',{id,status:s});
+}
+async function markSeen(){ jobs.forEach(j=>{if(j.status==='new')j.status='seen'}); render(); await api('/api/mark_seen',{}); }
+async function refreshNow(){ await api('/api/refresh',{}); setTimeout(poll,800); }
+
+async function loadJobs(){
+  jobs = await api('/api/jobs');
+  const cos = [...new Set(jobs.map(j=>j.company))].sort();
+  const cur = $('fCompany').value;
+  $('fCompany').innerHTML = '<option value="">All companies</option>' + cos.map(c=>`<option ${c===cur?'selected':''}>${esc(c)}</option>`).join('');
+  const ids = new Set(jobs.filter(j=>j.status==='new').map(j=>j.id));
+  if(knownNew){
+    const fresh = jobs.filter(j=>ids.has(j.id) && !knownNew.has(j.id));
+    if(fresh.length) notify(fresh);
+  }
+  knownNew = ids;
+  render();
+}
+
+function notify(fresh){
+  if(!notifyOn()) return;
+  try{ const a=new AudioContext(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.setValueAtTime(.15,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.5);o.start();o.stop(a.currentTime+.5);}catch(e){}
+  if('Notification' in window && Notification.permission==='granted'){
+    const top = fresh.sort((a,b)=>b.score-a.score)[0];
+    new Notification(`${fresh.length} new VLSI job${fresh.length>1?'s':''}`, {body:`${top.title} — ${top.company}${fresh.length>1?' and more':''}`});
+  }
+}
+
+let wasRunning = false;
+async function poll(){
+  try{
+    status = await api('/api/status');
+    $('dot').className = 'dot' + (status.running?' busy':'');
+    let txt;
+    if(status.running) txt = `Scanning ${status.progress}`;
+    else if(status.next_run){ const m = Math.max(0,Math.round((new Date(status.next_run)-Date.now())/60000)); txt = `Updated ${ago(status.last_run)} · ` + (m>0 ? `next scan in ${m} min` : 'next scan any minute'); }
+    else txt = 'Starting…';
+    $('liveText').textContent = txt;
+    if(status.running){ const [a,b]=(status.progress.split(' ')[0]||'0/1').split('/').map(Number); $('bar').style.width=(a/b*100)+'%'; }
+    else $('bar').style.width='0';
+    const srcs = Object.values(status.sources||{});
+    $('srcBadge').textContent = srcs.length ? `${srcs.filter(s=>s.ok).length}/${srcs.length}` : '–';
+    if(status.running || wasRunning) await loadJobs();
+    wasRunning = status.running;
+  }catch(e){ $('liveText').textContent='Server offline — is server.py running?'; $('dot').className='dot busy'; }
+}
+
+function closeM(){ document.querySelectorAll('.modal').forEach(m=>m.classList.remove('show')); }
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m && m.id!=='mApply')m.classList.remove('show')}));
+async function openSettings(){
+  const c = await api('/api/config');
+  $('cfgMin').value = c.refresh_minutes;
+  $('cfgLoc').value = (c.preferred_locations||[]).join(', ');
+  $('cfgTerms').value = c.search_terms.join('\n');
+  $('cfgKw').value = c.title_keywords.join('\n');
+  $('cfgEx').value = (c.exclude_keywords||[]).join('\n');
+  $('cfgSrc').value = JSON.stringify(c.sources,null,1);
+  $('cfgNotify').checked = notifyOn();
+  const em = c.email || {};
+  $('emOn').checked = !!em.enabled; $('emInstant').checked = em.instant !== false; $('emDaily').checked = !!em.daily;
+  $('emDailyTime').value = em.daily_time || '09:00';
+$('emUser').value = em.username||''; $('emTo').value = em.to||'';
+  $('emPass').value = ''; $('emPass').placeholder = em.has_password ? '•••••••• saved (leave blank to keep)' : '16-letter app password';
+  $('emMin').value = em.min_score ?? 60; $('emLoc').value = em.locations||''; $('emMax').value = em.max_jobs||30;
+  $('emHost').value = em.smtp_host||'smtp.gmail.com'; $('emPort').value = em.smtp_port||587; $('emMsg').textContent = '';
+  window._cfg = c; $('mSettings').classList.add('show');
+}
+async function saveConfig(){
+  let sources; try{ sources = JSON.parse($('cfgSrc').value) }catch(e){ alert('Sources JSON is invalid: '+e.message); return false }
+  const lines = id => $(id).value.split('\n').map(s=>s.trim()).filter(Boolean);
+  const email = {enabled: $('emOn').checked, instant: $('emInstant').checked, daily: $('emDaily').checked,
+    daily_time: $('emDailyTime').value || '09:00',username: $('emUser').value.trim(), to: $('emTo').value.trim(),
+    password: $('emPass').value.replace(/\s+/g,''), min_score: +$('emMin').value||0, locations: $('emLoc').value.trim(),
+    max_jobs: +$('emMax').value||30, smtp_host: $('emHost').value.trim()||'smtp.gmail.com', smtp_port: +$('emPort').value||587};
+  const c = {...window._cfg, refresh_minutes: Math.max(5, +$('cfgMin').value||30), preferred_locations: $('cfgLoc').value.split(',').map(s=>s.trim()).filter(Boolean),search_terms: lines('cfgTerms'),
+             title_keywords: lines('cfgKw'), exclude_keywords: lines('cfgEx'), sources, email};
+  localStorage.setItem('notify', $('cfgNotify').checked ? 'on' : 'off');
+  if($('cfgNotify').checked && 'Notification' in window) Notification.requestPermission();
+  const r = await api('/api/config', c); if(r.error){ alert(r.error); return false }
+  window._cfg = c; if(email.password){ $('emPass').value=''; $('emPass').placeholder='•••••••• saved (leave blank to keep)'; }
+  return true;
+}
+async function saveSettings(){ if(await saveConfig()){ closeM(); refreshNow(); } }
+async function dailyNow(){
+  $('emMsg').textContent = 'Sending summary…'; $('emMsg').style.color = 'var(--muted)';
+  if(!await saveConfig()) return;
+  const r = await api('/api/daily_now', {});
+  $('emMsg').textContent = r.msg; $('emMsg').style.color = r.ok ? 'var(--good)' : 'var(--bad)';
+}
+async function testEmail(){
+  $('emMsg').textContent = 'Sending…'; $('emMsg').style.color = 'var(--muted)';
+  if(!await saveConfig()) return;
+  const r = await api('/api/test_email', {});
+  $('emMsg').textContent = r.msg; $('emMsg').style.color = r.ok ? 'var(--good)' : 'var(--bad)';
+}
+function openSources(){
+  const s = status.sources||{};
+  $('srcList').innerHTML = Object.keys(s).length ? Object.entries(s).map(([n,v])=>`<div class="srcrow">
+    <span><b class="${v.ok?'ok':'err'}">${v.ok?'●':'●'}</b> ${esc(n)}</span>
+    <span style="color:var(--muted)">${v.ok?`${v.matched} relevant of ${v.fetched} scanned · ${v.secs}s`:`<span class="err">${esc(v.error)}</span>`}</span></div>`).join('')
+    : '<div class="empty">First scan still running…</div>';
+  if(status.email) $('srcList').innerHTML += `<div class="srcrow"><span><b class="${status.email.ok?'ok':'err'}">●</b> Email alerts</span><span class="${status.email.ok?'':'err'}" style="${status.email.ok?'color:var(--muted)':''}">${esc(status.email.msg)} · ${ago(status.email.at)}</span></div>`;
+  if(status.daily) $('srcList').innerHTML += `<div class="srcrow"><span><b class="${status.daily.ok?'ok':'err'}">●</b> Daily summary</span><span class="${status.daily.ok?'':'err'}" style="${status.daily.ok?'color:var(--muted)':''}">${esc(status.daily.msg)} · ${ago(status.daily.at)}</span></div>`;
+  $('mSources').classList.add('show');
+}
+function exportCsv(){
+  const rows = [['Company','Title','Location','Level','Area','Fit','Posted','Status','URL'], ...filtered().map(j=>[j.company,j.title,j.location,j.level,j.category,j.score,j.posted,j.status,j.url])];
+  const csv = rows.map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='vlsi-jobs.csv'; a.click();
+}
+
+
+// ------------------------------------------------------------ selection
+let selected = new Set(JSON.parse(localStorage.getItem('selected')||'[]'));
+function saveSel(){ localStorage.setItem('selected', JSON.stringify([...selected])); updSel(); }
+function updSel(){
+  [...selected].forEach(id=>{ if(jobs.length && !jobs.find(j=>j.id===id)) selected.delete(id); });
+  $('selN').textContent = `${selected.size} selected`;
+  $('selbar').classList.toggle('show', selected.size>0);
+}
+function toggleSel(id){ selected.has(id)?selected.delete(id):selected.add(id); saveSel(); render(); }
+function selectShown(){ filtered().slice(0,50).forEach(j=>selected.add(j.id)); saveSel(); render(); }
+function clearSel(){ selected.clear(); saveSel(); render(); }
+async function bulk(st){
+  const ids=[...selected]; jobs.forEach(j=>{ if(selected.has(j.id)) j.status=st; });
+  await api('/api/job',{ids,status:st}); render();
+}
+
+// ------------------------------------------------------------ profile
+const PFIELDS = [
+  ['name','Full name'],['email','Email'],['phone','Phone'],['city','Current city'],
+  ['linkedin','LinkedIn URL'],['github','GitHub / portfolio URL'],
+  ['degree','Degree','M.Tech in VLSI Design'],['college','College / university'],
+  ['grad_year','Graduation year'],['cgpa','M.Tech CGPA'],
+  ['btech','B.Tech / B.E. (branch, college, year, CGPA)','','full'],
+  ['skills','Skills (languages, methods)','Verilog, SystemVerilog, UVM, STA, synthesis, DFT basics, TCL, Python, Perl','full'],
+  ['tools','EDA tools','Cadence Virtuoso, Innovus, Genus; Synopsys DC, ICC2, PrimeTime, VCS; Mentor Questa','full'],
+  ['projects','Projects (one per line, best first)','','full','area'],
+  ['experience','Internships / experience','','full','area'],
+  ['availability','Can join from','Immediately'],['notice','Notice period','0 days'],
+  ['expected_ctc','Expected CTC / stipend'],['relocate','Willing to relocate?','Yes, anywhere in India'],
+  ['summary','About me (2-3 lines)','','full','area'],
+];
+const DEFAULT_COVER = `Dear Hiring Team at {company},
+
+I am writing to apply for the {title} position{location}. I recently completed my {degree} at {college} ({grad_year}), and {area_line}
+
+During my studies I worked hands-on with {skills}. {top_project}
+
+I am excited about the chance to contribute to {company}'s silicon work, learn from your engineers, and grow into a strong design engineer. I am available to join {availability}.
+
+Thank you for considering my application.
+
+Best regards,
+{name}`;
+let profile = {};
+async function loadProfile(){ profile = await api('/api/profile'); }
+async function openProfile(){
+  await loadProfile();
+  $('pForm').innerHTML = PFIELDS.map(([k,label,ph,full,area])=>`<div class="${full?'full':''}"><label>${label}</label>${
+    area?`<textarea id="p_${k}" placeholder="${esc(ph||'')}" style="min-height:70px;font-family:inherit;font-size:13px"></textarea>`
+        :`<input id="p_${k}" placeholder="${esc(ph||'')}">`}</div>`).join('');
+  PFIELDS.forEach(([k,,ph])=>{ $('p_'+k).value = profile[k] ?? (k==='degree'||k==='skills'||k==='tools'||k==='availability'||k==='relocate'||k==='notice' ? (ph||'') : ''); });
+  $('p_cover_template').value = profile.cover_template || DEFAULT_COVER;
+  $('mProfile').classList.add('show');
+}
+async function saveProfile(){
+  PFIELDS.forEach(([k])=>profile[k]=$('p_'+k).value.trim());
+  profile.cover_template = $('p_cover_template').value;
+  await api('/api/profile', profile); $('mProfile').classList.remove('show');
+  if(apQueue.length) renderApply();
+}
+
+// ------------------------------------------------------------ cover letter
+const AREA_LINES = {
+  'Physical Design':'my focus has been the RTL-to-GDSII flow: floorplanning, placement, CTS, routing, and closing timing and DRC/LVS at signoff.',
+  'Timing / STA':'my focus has been static timing analysis: writing constraints, analysing setup/hold and cross-corner violations, and driving timing closure.',
+  'Verification':'my focus has been functional verification: building SystemVerilog/UVM testbenches, writing assertions and coverage, and debugging RTL to closure.',
+  'DFT':'my focus has been design-for-test: scan insertion, ATPG, MBIST and getting the coverage that production silicon needs.',
+  'Analog / Mixed-Signal':'my focus has been analog and mixed-signal circuit design: transistor-level design, simulation across PVT corners, and working closely with layout.',
+  'Layout':'my focus has been custom layout: matching, parasitic-aware layout, and clean DRC/LVS in advanced nodes.',
+  'RTL / Logic Design':'my focus has been digital front-end design: micro-architecture, clean synthesizable Verilog/SystemVerilog RTL, lint/CDC, and synthesis.',
+  'Post-Silicon / Validation':'my focus has been bringing designs from simulation to real silicon: test plans, lab debug, and characterization.',
+  'FPGA':'my focus has been FPGA design and prototyping: RTL, timing closure on FPGA, and on-board debug.',
+  'CAD / EDA':'my focus has been EDA flows and automation: scripting in TCL/Python to make design flows faster and more reliable.',
+  'Memory':'my focus has been memory design: SRAM bitcells, periphery circuits, and characterization.',
+  'Process / Device':'my focus has been semiconductor devices and process: device physics, TCAD and how process choices shape circuit performance.',
+};
+function coverFor(j){
+  const p = profile, first = (p.projects||'').split('\n').map(s=>s.trim()).filter(Boolean)[0];
+  const vals = {
+    company:j.company, title:j.title.trim(),
+    location: j.location && !/^\d+ Locations$/.test(j.location) ? ` in ${j.location.split(';')[0].trim()}` : '',
+    area_line: AREA_LINES[j.category] || 'I am keen to build my career in semiconductor design.',
+    name:p.name||'[Your name]', degree:p.degree||'M.Tech in VLSI Design', college:p.college||'[your college]',
+    grad_year:p.grad_year||'[year]', skills:[p.skills,p.tools].filter(Boolean).join('; ')||'[your skills and tools]',
+    top_project: first ? `My key project: ${first}.`.replace(/\.\.$/,'.') : '',
+    availability: (p.availability||'immediately').replace(/^Immediately$/i,'immediately'),
+  };
+  return (p.cover_template||DEFAULT_COVER).replace(/\{(\w+)\}/g,(m,k)=>vals[k]??m);
+}
+function whyAnswer(j){
+  return `I want to join ${j.company} because its work in ${j.category==='Other Hardware'?'semiconductors':j.category} matches what I trained for in my ${profile.degree||'M.Tech in VLSI'}. The ${j.title.trim()} role is a chance to apply my skills in ${(profile.skills||'digital design and verification').split(',').slice(0,3).join(',')} on real silicon and learn from an experienced team.`;
+}
+
+// ------------------------------------------------------------ apply flow
+let apQueue = [], apIdx = 0, apDone = {applied:0, skip:0, hidden:0};
+async function startApply(){
+  await loadProfile();
+  apQueue = jobs.filter(j=>selected.has(j.id) && j.status!=='applied').sort((a,b)=>b.score-a.score).map(j=>j.id);
+  if(!apQueue.length) return alert('All selected jobs are already marked applied.');
+  apIdx = 0; apDone = {applied:0, skip:0, hidden:0};
+  $('mApply').classList.add('show'); renderApply();
+}
+function srcTip(j){
+  if(j.source==='workday') return `<b>Workday site.</b> You need a free account for ${esc(j.company)} (one per company). Click <i>Apply</i> → <i>Autofill with Resume</i> to upload your resume PDF, then copy anything it missed from the right.`;
+  if(j.source==='greenhouse') return `<b>Greenhouse form, no account needed.</b> Upload your resume, paste the cover letter, and copy your details from the right.`;
+  if(j.source==='lever') return `<b>Lever form, no account needed.</b> Upload your resume and paste the cover letter in "Additional information".`;
+  return `<b>Ashby form, no account needed.</b> Upload your resume, then copy your details from the right.`;
+}
+function copyBtn(text){
+  const id='c'+Math.random().toString(36).slice(2);
+  window._copy = window._copy||{}; window._copy[id]=text;
+  return `<button class="cp" onclick="doCopy(this,'${id}')">Copy</button>`;
+}
+async function doCopy(btn,id){
+  const t = id==='cover' ? $('apCover').value : id==='why' ? $('apWhy').value : window._copy[id];
+  try{ await navigator.clipboard.writeText(t); }catch(e){ const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove(); }
+  btn.textContent='Copied ✓'; btn.classList.add('done'); setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('done')},1500);
+}
+function renderApply(){
+  if(apIdx >= apQueue.length) return finishApply();
+  const j = jobs.find(x=>x.id===apQueue[apIdx]);
+  if(!j){ apQueue.splice(apIdx,1); return renderApply(); }
+  $('apFoot').style.display='';
+  $('apStep').textContent = `Job ${apIdx+1} of ${apQueue.length}`;
+  $('apBar').style.width = (apIdx/apQueue.length*100)+'%';
+  const lvlCls = j.level==='Internship'?'intern':j.level==='Entry / New Grad'?'grad':j.level==='Senior'?'senior':'';
+  $('apLeft').innerHTML = `
+    <div style="display:flex;gap:14px;align-items:center">
+      <div class="av" style="background:${avatarColor(j.company)};flex:none">${esc(j.company.slice(0,2).toUpperCase())}</div>
+      <div><div style="font-size:18px;font-weight:700">${esc(j.title)}</div>
+      <div class="meta"><b style="color:var(--text)">${esc(j.company)}</b><span>📍 ${esc(j.location||'—')}</span>
+        <span class="tag ${lvlCls}">${esc(j.level)}</span><span class="tag">${esc(j.category)}</span>
+        <span class="fit" style="${fitColor(j.score)}">${j.score}% fit</span></div>
+      <div class="meta" style="margin-top:8px">${wpPill(j)}${expPill(j)}${payPill(j)}</div></div>
+    </div>
+    <a href="${esc(j.url)}" target="_blank" rel="noopener" onclick="setStatus('${esc(j.id)}',null,true)"><button class="primary" style="margin-top:16px;width:100%;padding:11px">Open application page ↗</button></a>
+    <div class="tip">${srcTip(j)}</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+      <b>Cover letter for this job</b><span><button class="cp" onclick="$('apCover').value=coverFor(jobs.find(x=>x.id==='${esc(j.id)}'))">Regenerate</button> <button class="cp" onclick="doCopy(this,'cover')">Copy</button></span>
+    </div>
+    <textarea id="apCover" style="width:100%;min-height:300px;margin-top:8px;font-family:inherit;font-size:13px;line-height:1.5">${esc(coverFor(j))}</textarea>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px">
+      <b>"Why do you want to join us?"</b><button class="cp" onclick="doCopy(this,'why')">Copy</button>
+    </div>
+    <textarea id="apWhy" style="width:100%;min-height:80px;margin-top:8px;font-family:inherit;font-size:13px">${esc(whyAnswer(j))}</textarea>`;
+  const rows = PFIELDS.filter(([k])=>profile[k]).map(([k,label])=>`<div class="field"><span>${label}</span><div>${esc(profile[k])}</div>${copyBtn(profile[k])}</div>`).join('');
+  $('apRight').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+      <b>Your details</b><button class="cp" onclick="openProfile()">Edit profile</button></div>
+    ${rows || '<div class="empty" style="padding:30px 0">Your profile is empty.<br><br><button class="primary" onclick="openProfile()">Fill in my profile</button></div>'}
+    <div class="tip" style="margin-top:16px">Keep your resume PDF handy. Every site asks you to upload it. Read the form once before submitting: some sites ask extra questions, like work authorization or a CGPA cut-off.</div>`;
+}
+async function apDecide(what){
+  const id = apQueue[apIdx];
+  if(what==='applied' || what==='hidden'){
+    const j = jobs.find(x=>x.id===id); j.status = what;
+    if(what==='applied') j.applied_at = new Date().toISOString();
+    await api('/api/job',{id,status:what});
+    selected.delete(id); saveSel();
+  }
+  apDone[what]++; apIdx++; renderApply(); render();
+}
+function apMove(d){ apIdx = Math.max(0, Math.min(apQueue.length-1, apIdx+d)); renderApply(); }
+function finishApply(){
+  $('apBar').style.width='100%'; $('apStep').textContent='Done'; $('apFoot').style.display='none';
+  $('apLeft').innerHTML = `<div class="empty"><div style="font-size:40px">🎉</div><h2 style="color:var(--text)">Done with this batch</h2>
+    <p>Applied: <b style="color:var(--good)">${apDone.applied}</b> · Skipped: <b>${apDone.skip}</b> · Hidden: <b>${apDone.hidden}</b></p>
+    <p>Skipped jobs stay selected, so you can come back to them later.</p>
+    <button class="primary" onclick="endApply();view='applied';render()">See my applications</button></div>`;
+  $('apRight').innerHTML = '';
+}
+function endApply(){ $('mApply').classList.remove('show'); apQueue=[]; render(); }
+
+['q','fCompany','fLevel','fSort','fExp','fPay'].forEach(id=>$(id).addEventListener('input',()=>{limit=60;render()}));
+if('Notification' in window && Notification.permission==='default' && notifyOn()) document.addEventListener('click',()=>Notification.requestPermission(),{once:true});
+loadJobs(); poll(); setInterval(poll, 5000); setInterval(loadJobs, 60000);
+</script>
+</body>
+</html>

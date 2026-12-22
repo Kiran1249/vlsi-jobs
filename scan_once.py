@@ -1,0 +1,97 @@
+"""
+One scan, for the cloud (GitHub Actions) version.
+
+Runs every company once, sends the email alert / daily summary if the email
+secrets are set, then writes the website into ./site:
+  site/index.html, cloud.js, manifest.json, icon.svg   (the app)
+  site/jobs.json                                        (all jobs)
+  site/status.json                                      (scan health)
+  site/config.json                                      (settings, no secrets)
+
+Email login comes only from environment variables (GitHub Secrets):
+  GMAIL_USER, GMAIL_APP_PASSWORD, ALERT_TO (optional, defaults to GMAIL_USER)
+"""
+import json
+import os
+import shutil
+import sys
+import tempfile
+import traceback
+from datetime import datetime, timedelta, timezone
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, ROOT)
+import server  # noqa: E402
+
+SITE = os.path.join(ROOT, "site")
+JOB_FIELDS = ("id", "source", "company", "title", "location", "url", "posted", "first_seen", "last_seen",
+              "score", "category", "level", "exp_min", "exp_max", "pay", "details_at", "workplace")
+
+
+def main():
+    cfg = server.load_config()
+    em = cfg.setdefault("email", {})
+    user, pw = os.environ.get("GMAIL_USER", "").strip(), os.environ.get("GMAIL_APP_PASSWORD", "").replace(" ", "")
+    if user and pw:
+        em.update(enabled=True, username=user, password=pw, to=os.environ.get("ALERT_TO", "").strip() or user)
+    else:
+        em["enabled"] = False
+    # run with a private copy of the config so the secrets never touch the repo
+    tmp_cfg = os.path.join(tempfile.mkdtemp(), "config.json")
+    with open(tmp_cfg, "w", encoding="utf-8") as f:
+        json.dump(cfg, f)
+    server.CONFIG_PATH = tmp_cfg
+
+    server.init_db()
+    started = datetime.now(timezone.utc)
+    server.run_refresh()
+
+    try:
+        if server.daily_due(em):
+            server.send_daily_summary(server.load_config())
+    except Exception as e:
+        server.state["daily"] = {"ok": False, "at": started.isoformat(timespec="seconds"), "msg": f"Daily summary failed: {e}"[:300]}
+        traceback.print_exc()
+
+    build_site(cfg)
+    print("site built:", sum(1 for _ in open(os.path.join(SITE, "jobs.json"), encoding="utf-8")), "line(s) of jobs.json")
+
+
+def build_site(cfg):
+    if os.path.isdir(SITE):
+        shutil.rmtree(SITE)
+    shutil.copytree(os.path.join(ROOT, "static"), SITE)
+    # tell the page it is the online version
+    page = os.path.join(SITE, "index.html")
+    html = open(page, encoding="utf-8").read()
+    html = html.replace("<script>\nconst $ = ", '<script src="cloud.js"></script>\n<script>\nconst $ = ', 1)
+    open(page, "w", encoding="utf-8").write(html)
+
+    with server.db() as con:
+        rows = [{k: r[k] for k in JOB_FIELDS} for r in con.execute("SELECT * FROM jobs ORDER BY first_seen DESC, score DESC")]
+    with open(os.path.join(SITE, "jobs.json"), "w", encoding="utf-8") as f:
+        json.dump(rows, f, separators=(",", ":"))
+
+    mins = int(os.environ.get("SCAN_EVERY_MINUTES", "30"))
+    st = dict(server.state)
+    st["running"] = False
+    st["progress"] = ""
+    st["next_run"] = (datetime.now(timezone.utc) + timedelta(minutes=mins)).isoformat(timespec="seconds")
+    st["cloud"] = True
+    with open(os.path.join(SITE, "status.json"), "w", encoding="utf-8") as f:
+        json.dump(st, f)
+
+    public = {k: v for k, v in cfg.items() if k != "email"}
+    em = cfg.get("email") or {}
+    public["email"] = {k: em.get(k) for k in ("instant", "daily", "daily_time", "min_score", "locations", "max_jobs")}
+    public["email"]["enabled"] = bool(em.get("enabled"))
+    with open(os.path.join(SITE, "config.json"), "w", encoding="utf-8") as f:
+        json.dump(public, f, indent=1)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "--site-only":  # rebuild the website from the saved data, no scan
+        server.init_db()
+        build_site(server.load_config())
+    else:
+        main()
