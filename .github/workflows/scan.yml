@@ -12,23 +12,47 @@ permissions:
   pages: write                   # publish the website
   id-token: write
 
-concurrency:
-  group: scan
-  cancel-in-progress: false      # never run two scans at once
-
 jobs:
+  # 1) Put the website online right away from the last saved jobs (about 1 minute)
+  quick:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Load saved jobs
+        run: git fetch --depth=1 origin data:data && git show data:jobs.db > jobs.db || echo "no saved data yet"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scan_once.py --site-only
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+          name: quick-site
+      - id: deploy
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: quick-site
+
+  # 2) The real scan (stops itself after SCAN_BUDGET_MINUTES)
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
+    concurrency:
+      group: scan
+      cancel-in-progress: false  # never run two scans at once
     env:
       TZ: Asia/Kolkata           # daily summary time is Indian time
       SCAN_EVERY_MINUTES: "30"
+      SCAN_BUDGET_MINUTES: "20"
     steps:
       - uses: actions/checkout@v4
 
       - name: Load saved jobs
-        run: |
-          git fetch --depth=1 origin data:data 2>/dev/null && git show data:jobs.db > jobs.db || echo "no saved data yet, starting fresh"
+        run: git fetch --depth=1 origin data:data && git show data:jobs.db > jobs.db || echo "no saved data yet, starting fresh"
 
       - uses: actions/setup-python@v5
         with:
@@ -58,7 +82,8 @@ jobs:
           path: site
 
   publish:
-    needs: scan
+    needs: [quick, scan]
+    if: always() && needs.scan.result == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

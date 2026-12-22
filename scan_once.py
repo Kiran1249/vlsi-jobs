@@ -16,6 +16,7 @@ import os
 import shutil
 import sys
 import tempfile
+import threading
 import traceback
 from datetime import datetime, timedelta, timezone
 
@@ -44,7 +45,14 @@ def main():
 
     server.init_db()
     started = datetime.now(timezone.utc)
-    server.run_refresh()
+    # Stop after the time budget: slow companies carry on in the next scan
+    budget = float(os.environ.get("SCAN_BUDGET_MINUTES", "0")) * 60
+    t = threading.Thread(target=server.run_refresh, daemon=True)
+    t.start()
+    t.join(budget or None)
+    if t.is_alive():
+        print(f"time budget reached: {server.state.get('progress', '')}")
+        server.state["last_run"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
 
     try:
         if server.daily_due(em):
@@ -95,3 +103,5 @@ if __name__ == "__main__":
         build_site(server.load_config())
     else:
         main()
+        sys.stdout.flush()
+        os._exit(0)  # don't wait for companies still loading after the time budget
