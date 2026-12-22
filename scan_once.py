@@ -29,8 +29,37 @@ JOB_FIELDS = ("id", "source", "company", "title", "location", "url", "posted", "
               "score", "category", "level", "exp_min", "exp_max", "pay", "details_at", "workplace")
 
 
+def merge_discovered(cfg):
+    """Once a day, look for chip companies not yet scanned (candidates.json) and remember hits in jobs.db."""
+    import discover
+    with server.db() as con:
+        row = con.execute("SELECT v FROM meta WHERE k='discovered'").fetchone()
+        extra = json.loads(row[0]) if row else []
+        last = (con.execute("SELECT v FROM meta WHERE k='last_discover'").fetchone() or [""])[0]
+    known = {x["company"].lower() for x in cfg["sources"]}
+    extra = [x for x in extra if x["company"].lower() not in known]
+    today = datetime.now().strftime("%Y-%m-%d")
+    if last != today:
+        try:
+            found = discover.discover(cfg["sources"] + extra)
+            for name, (src, (n, vl)) in found.items():
+                extra.append(src)
+                print(f"new company found: {name} ({src['type']}, {len(vl)} VLSI-type roles)")
+        except Exception:
+            traceback.print_exc()
+        with server.db_lock, server.db() as con:
+            con.execute("INSERT OR REPLACE INTO meta(k, v) VALUES('discovered', ?)", (json.dumps(extra),))
+            con.execute("INSERT OR REPLACE INTO meta(k, v) VALUES('last_discover', ?)", (today,))
+    cfg["sources"] = cfg["sources"] + extra
+    return [x["company"] for x in extra]
+
+
 def main():
+    server.init_db()
     cfg = server.load_config()
+    auto = merge_discovered(cfg)
+    if auto:
+        print("auto-added companies:", ", ".join(auto))
     em = cfg.setdefault("email", {})
     user, pw = os.environ.get("GMAIL_USER", "").strip(), os.environ.get("GMAIL_APP_PASSWORD", "").replace(" ", "")
     if user and pw:

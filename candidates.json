@@ -1,0 +1,2297 @@
+[
+ {
+  "company": "Rivos",
+  "greenhouse": [
+   "rivos"
+  ],
+  "lever": [
+   "rivos"
+  ],
+  "ashby": [
+   "rivos"
+  ]
+ },
+ {
+  "company": "Groq",
+  "greenhouse": [
+   "groq"
+  ],
+  "lever": [
+   "groq"
+  ],
+  "ashby": [
+   "groq"
+  ]
+ },
+ {
+  "company": "Celestial AI",
+  "greenhouse": [
+   "celestial",
+   "celestial-ai",
+   "celestialai"
+  ],
+  "lever": [
+   "celestial",
+   "celestial-ai",
+   "celestialai"
+  ],
+  "ashby": [
+   "celestial",
+   "celestial-ai",
+   "celestialai"
+  ]
+ },
+ {
+  "company": "Ayar Labs",
+  "greenhouse": [
+   "ayar",
+   "ayar-labs",
+   "ayarlabs"
+  ],
+  "lever": [
+   "ayar",
+   "ayar-labs",
+   "ayarlabs"
+  ],
+  "ashby": [
+   "ayar",
+   "ayar-labs",
+   "ayarlabs"
+  ]
+ },
+ {
+  "company": "Achronix",
+  "greenhouse": [
+   "achronix"
+  ],
+  "lever": [
+   "achronix"
+  ],
+  "ashby": [
+   "achronix"
+  ]
+ },
+ {
+  "company": "Esperanto",
+  "greenhouse": [
+   "esperanto"
+  ],
+  "lever": [
+   "esperanto"
+  ],
+  "ashby": [
+   "esperanto"
+  ]
+ },
+ {
+  "company": "Untether AI",
+  "greenhouse": [
+   "untether",
+   "untether-ai",
+   "untetherai"
+  ],
+  "lever": [
+   "untether",
+   "untether-ai",
+   "untetherai"
+  ],
+  "ashby": [
+   "untether",
+   "untether-ai",
+   "untetherai"
+  ]
+ },
+ {
+  "company": "d-Matrix",
+  "greenhouse": [
+   "dmatrix"
+  ],
+  "lever": [
+   "dmatrix"
+  ],
+  "ashby": [
+   "dmatrix"
+  ]
+ },
+ {
+  "company": "Recogni",
+  "greenhouse": [
+   "recogni"
+  ],
+  "lever": [
+   "recogni"
+  ],
+  "ashby": [
+   "recogni"
+  ]
+ },
+ {
+  "company": "Axelera AI",
+  "greenhouse": [
+   "axelera",
+   "axelera-ai",
+   "axeleraai"
+  ],
+  "lever": [
+   "axelera",
+   "axelera-ai",
+   "axeleraai"
+  ],
+  "ashby": [
+   "axelera",
+   "axelera-ai",
+   "axeleraai"
+  ]
+ },
+ {
+  "company": "Hailo",
+  "greenhouse": [
+   "hailo"
+  ],
+  "lever": [
+   "hailo"
+  ],
+  "ashby": [
+   "hailo"
+  ]
+ },
+ {
+  "company": "Enfabrica",
+  "greenhouse": [
+   "enfabrica"
+  ],
+  "lever": [
+   "enfabrica"
+  ],
+  "ashby": [
+   "enfabrica"
+  ]
+ },
+ {
+  "company": "Mythic",
+  "greenhouse": [
+   "mythic"
+  ],
+  "lever": [
+   "mythic"
+  ],
+  "ashby": [
+   "mythic"
+  ]
+ },
+ {
+  "company": "Rain AI",
+  "greenhouse": [
+   "rain",
+   "rain-ai",
+   "rainai"
+  ],
+  "lever": [
+   "rain",
+   "rain-ai",
+   "rainai"
+  ],
+  "ashby": [
+   "rain",
+   "rain-ai",
+   "rainai"
+  ]
+ },
+ {
+  "company": "Lightelligence",
+  "greenhouse": [
+   "lightelligence"
+  ],
+  "lever": [
+   "lightelligence"
+  ],
+  "ashby": [
+   "lightelligence"
+  ]
+ },
+ {
+  "company": "Quadric",
+  "greenhouse": [
+   "quadric"
+  ],
+  "lever": [
+   "quadric"
+  ],
+  "ashby": [
+   "quadric"
+  ]
+ },
+ {
+  "company": "Blaize",
+  "greenhouse": [
+   "blaize"
+  ],
+  "lever": [
+   "blaize"
+  ],
+  "ashby": [
+   "blaize"
+  ]
+ },
+ {
+  "company": "SiFive",
+  "greenhouse": [
+   "sifive"
+  ],
+  "lever": [
+   "sifive"
+  ],
+  "ashby": [
+   "sifive"
+  ]
+ },
+ {
+  "company": "SiMa.ai",
+  "greenhouse": [
+   "simaai"
+  ],
+  "lever": [
+   "simaai"
+  ],
+  "ashby": [
+   "simaai"
+  ]
+ },
+ {
+  "company": "Kandou",
+  "greenhouse": [
+   "kandou"
+  ],
+  "lever": [
+   "kandou"
+  ],
+  "ashby": [
+   "kandou"
+  ]
+ },
+ {
+  "company": "Ampere Computing",
+  "greenhouse": [
+   "ampere",
+   "ampere-computing",
+   "amperecomputing"
+  ],
+  "lever": [
+   "ampere",
+   "ampere-computing",
+   "amperecomputing"
+  ],
+  "ashby": [
+   "ampere",
+   "ampere-computing",
+   "amperecomputing"
+  ],
+  "workday": [
+   "amperecomputing/wd1/External",
+   "amperecomputing/wd1/Careers",
+   "amperecomputing/wd1/External_Careers",
+   "amperecomputing/wd1/ExternalCareers",
+   "amperecomputing/wd1/Amperecomputing_External",
+   "amperecomputing/wd1/AmperecomputingCareers",
+   "amperecomputing/wd1/Amperecomputing_Careers",
+   "amperecomputing/wd1/Search",
+   "amperecomputing/wd3/External",
+   "amperecomputing/wd3/Careers",
+   "amperecomputing/wd3/External_Careers",
+   "amperecomputing/wd3/ExternalCareers",
+   "amperecomputing/wd3/Amperecomputing_External",
+   "amperecomputing/wd3/AmperecomputingCareers",
+   "amperecomputing/wd3/Amperecomputing_Careers",
+   "amperecomputing/wd3/Search",
+   "amperecomputing/wd5/External",
+   "amperecomputing/wd5/Careers",
+   "amperecomputing/wd5/External_Careers",
+   "amperecomputing/wd5/ExternalCareers",
+   "amperecomputing/wd5/Amperecomputing_External",
+   "amperecomputing/wd5/AmperecomputingCareers",
+   "amperecomputing/wd5/Amperecomputing_Careers",
+   "amperecomputing/wd5/Search"
+  ]
+ },
+ {
+  "company": "MatX",
+  "greenhouse": [
+   "matx"
+  ],
+  "lever": [
+   "matx"
+  ],
+  "ashby": [
+   "matx"
+  ]
+ },
+ {
+  "company": "Positron",
+  "greenhouse": [
+   "positron"
+  ],
+  "lever": [
+   "positron"
+  ],
+  "ashby": [
+   "positron"
+  ]
+ },
+ {
+  "company": "Rebellions",
+  "greenhouse": [
+   "rebellions"
+  ],
+  "lever": [
+   "rebellions"
+  ],
+  "ashby": [
+   "rebellions"
+  ]
+ },
+ {
+  "company": "DeepX",
+  "greenhouse": [
+   "deepx"
+  ],
+  "lever": [
+   "deepx"
+  ],
+  "ashby": [
+   "deepx"
+  ]
+ },
+ {
+  "company": "Graphcore",
+  "greenhouse": [
+   "graphcore"
+  ],
+  "lever": [
+   "graphcore"
+  ],
+  "ashby": [
+   "graphcore"
+  ]
+ },
+ {
+  "company": "Ventana Micro",
+  "greenhouse": [
+   "ventana",
+   "ventana-micro",
+   "ventanamicro"
+  ],
+  "lever": [
+   "ventana",
+   "ventana-micro",
+   "ventanamicro"
+  ],
+  "ashby": [
+   "ventana",
+   "ventana-micro",
+   "ventanamicro"
+  ]
+ },
+ {
+  "company": "Akeana",
+  "greenhouse": [
+   "akeana"
+  ],
+  "lever": [
+   "akeana"
+  ],
+  "ashby": [
+   "akeana"
+  ]
+ },
+ {
+  "company": "Frore Systems",
+  "greenhouse": [
+   "frore",
+   "frore-systems",
+   "froresystems"
+  ],
+  "lever": [
+   "frore",
+   "frore-systems",
+   "froresystems"
+  ],
+  "ashby": [
+   "frore",
+   "frore-systems",
+   "froresystems"
+  ]
+ },
+ {
+  "company": "Atomera",
+  "greenhouse": [
+   "atomera"
+  ],
+  "lever": [
+   "atomera"
+  ],
+  "ashby": [
+   "atomera"
+  ]
+ },
+ {
+  "company": "Alphawave Semi",
+  "greenhouse": [
+   "alphawave",
+   "alphawave-semi",
+   "alphawavesemi"
+  ],
+  "lever": [
+   "alphawave",
+   "alphawave-semi",
+   "alphawavesemi"
+  ],
+  "ashby": [
+   "alphawave",
+   "alphawave-semi",
+   "alphawavesemi"
+  ]
+ },
+ {
+  "company": "Arteris",
+  "greenhouse": [
+   "arteris"
+  ],
+  "lever": [
+   "arteris"
+  ],
+  "ashby": [
+   "arteris"
+  ]
+ },
+ {
+  "company": "CEVA",
+  "greenhouse": [
+   "ceva"
+  ],
+  "lever": [
+   "ceva"
+  ],
+  "ashby": [
+   "ceva"
+  ]
+ },
+ {
+  "company": "Imagination Technologies",
+  "greenhouse": [
+   "imagination",
+   "imagination-technologies",
+   "imaginationtechnologies"
+  ],
+  "lever": [
+   "imagination",
+   "imagination-technologies",
+   "imaginationtechnologies"
+  ],
+  "ashby": [
+   "imagination",
+   "imagination-technologies",
+   "imaginationtechnologies"
+  ]
+ },
+ {
+  "company": "Codasip",
+  "greenhouse": [
+   "codasip"
+  ],
+  "lever": [
+   "codasip"
+  ],
+  "ashby": [
+   "codasip"
+  ]
+ },
+ {
+  "company": "Andes Technology",
+  "greenhouse": [
+   "andes",
+   "andes-technology",
+   "andestechnology"
+  ],
+  "lever": [
+   "andes",
+   "andes-technology",
+   "andestechnology"
+  ],
+  "ashby": [
+   "andes",
+   "andes-technology",
+   "andestechnology"
+  ]
+ },
+ {
+  "company": "Semidynamics",
+  "greenhouse": [
+   "semidynamics"
+  ],
+  "lever": [
+   "semidynamics"
+  ],
+  "ashby": [
+   "semidynamics"
+  ]
+ },
+ {
+  "company": "Axiado",
+  "greenhouse": [
+   "axiado"
+  ],
+  "lever": [
+   "axiado"
+  ],
+  "ashby": [
+   "axiado"
+  ]
+ },
+ {
+  "company": "Ambiq",
+  "greenhouse": [
+   "ambiq"
+  ],
+  "lever": [
+   "ambiq"
+  ],
+  "ashby": [
+   "ambiq"
+  ]
+ },
+ {
+  "company": "Xsight Labs",
+  "greenhouse": [
+   "xsight",
+   "xsight-labs",
+   "xsightlabs"
+  ],
+  "lever": [
+   "xsight",
+   "xsight-labs",
+   "xsightlabs"
+  ],
+  "ashby": [
+   "xsight",
+   "xsight-labs",
+   "xsightlabs"
+  ]
+ },
+ {
+  "company": "NeuReality",
+  "greenhouse": [
+   "neureality"
+  ],
+  "lever": [
+   "neureality"
+  ],
+  "ashby": [
+   "neureality"
+  ]
+ },
+ {
+  "company": "EdgeQ",
+  "greenhouse": [
+   "edgeq"
+  ],
+  "lever": [
+   "edgeq"
+  ],
+  "ashby": [
+   "edgeq"
+  ]
+ },
+ {
+  "company": "Movellus",
+  "greenhouse": [
+   "movellus"
+  ],
+  "lever": [
+   "movellus"
+  ],
+  "ashby": [
+   "movellus"
+  ]
+ },
+ {
+  "company": "Proteantecs",
+  "greenhouse": [
+   "proteantecs"
+  ],
+  "lever": [
+   "proteantecs"
+  ],
+  "ashby": [
+   "proteantecs"
+  ]
+ },
+ {
+  "company": "Siemens EDA",
+  "greenhouse": [
+   "siemens",
+   "siemens-eda",
+   "siemenseda"
+  ],
+  "lever": [
+   "siemens",
+   "siemens-eda",
+   "siemenseda"
+  ],
+  "ashby": [
+   "siemens",
+   "siemens-eda",
+   "siemenseda"
+  ]
+ },
+ {
+  "company": "Ansys",
+  "greenhouse": [
+   "ansys"
+  ],
+  "lever": [
+   "ansys"
+  ],
+  "ashby": [
+   "ansys"
+  ]
+ },
+ {
+  "company": "Normal Computing",
+  "greenhouse": [
+   "normal",
+   "normal-computing",
+   "normalcomputing"
+  ],
+  "lever": [
+   "normal",
+   "normal-computing",
+   "normalcomputing"
+  ],
+  "ashby": [
+   "normal",
+   "normal-computing",
+   "normalcomputing"
+  ]
+ },
+ {
+  "company": "Fractile",
+  "greenhouse": [
+   "fractile"
+  ],
+  "lever": [
+   "fractile"
+  ],
+  "ashby": [
+   "fractile"
+  ]
+ },
+ {
+  "company": "Lumai",
+  "greenhouse": [
+   "lumai"
+  ],
+  "lever": [
+   "lumai"
+  ],
+  "ashby": [
+   "lumai"
+  ]
+ },
+ {
+  "company": "Taalas",
+  "greenhouse": [
+   "taalas"
+  ],
+  "lever": [
+   "taalas"
+  ],
+  "ashby": [
+   "taalas"
+  ]
+ },
+ {
+  "company": "Panmnesia",
+  "greenhouse": [
+   "panmnesia"
+  ],
+  "lever": [
+   "panmnesia"
+  ],
+  "ashby": [
+   "panmnesia"
+  ]
+ },
+ {
+  "company": "Black Sesame",
+  "greenhouse": [
+   "black",
+   "black-sesame",
+   "blacksesame"
+  ],
+  "lever": [
+   "black",
+   "black-sesame",
+   "blacksesame"
+  ],
+  "ashby": [
+   "black",
+   "black-sesame",
+   "blacksesame"
+  ]
+ },
+ {
+  "company": "Chipletz",
+  "greenhouse": [
+   "chipletz"
+  ],
+  "lever": [
+   "chipletz"
+  ],
+  "ashby": [
+   "chipletz"
+  ]
+ },
+ {
+  "company": "Zero ASIC",
+  "greenhouse": [
+   "zero",
+   "zero-asic",
+   "zeroasic"
+  ],
+  "lever": [
+   "zero",
+   "zero-asic",
+   "zeroasic"
+  ],
+  "ashby": [
+   "zero",
+   "zero-asic",
+   "zeroasic"
+  ]
+ },
+ {
+  "company": "Cornami",
+  "greenhouse": [
+   "cornami"
+  ],
+  "lever": [
+   "cornami"
+  ],
+  "ashby": [
+   "cornami"
+  ]
+ },
+ {
+  "company": "Flex Logix",
+  "greenhouse": [
+   "flex",
+   "flex-logix",
+   "flexlogix"
+  ],
+  "lever": [
+   "flex",
+   "flex-logix",
+   "flexlogix"
+  ],
+  "ashby": [
+   "flex",
+   "flex-logix",
+   "flexlogix"
+  ]
+ },
+ {
+  "company": "Efinix",
+  "greenhouse": [
+   "efinix"
+  ],
+  "lever": [
+   "efinix"
+  ],
+  "ashby": [
+   "efinix"
+  ]
+ },
+ {
+  "company": "GreenWaves",
+  "greenhouse": [
+   "greenwaves"
+  ],
+  "lever": [
+   "greenwaves"
+  ],
+  "ashby": [
+   "greenwaves"
+  ]
+ },
+ {
+  "company": "Morse Micro",
+  "greenhouse": [
+   "morse",
+   "morse-micro",
+   "morsemicro"
+  ],
+  "lever": [
+   "morse",
+   "morse-micro",
+   "morsemicro"
+  ],
+  "ashby": [
+   "morse",
+   "morse-micro",
+   "morsemicro"
+  ]
+ },
+ {
+  "company": "Nordic Semiconductor",
+  "greenhouse": [
+   "nordic",
+   "nordic-semiconductor",
+   "nordicsemiconductor"
+  ],
+  "lever": [
+   "nordic",
+   "nordic-semiconductor",
+   "nordicsemiconductor"
+  ],
+  "ashby": [
+   "nordic",
+   "nordic-semiconductor",
+   "nordicsemiconductor"
+  ]
+ },
+ {
+  "company": "Valens",
+  "greenhouse": [
+   "valens"
+  ],
+  "lever": [
+   "valens"
+  ],
+  "ashby": [
+   "valens"
+  ]
+ },
+ {
+  "company": "Mobileye",
+  "greenhouse": [
+   "mobileye"
+  ],
+  "lever": [
+   "mobileye"
+  ],
+  "ashby": [
+   "mobileye"
+  ]
+ },
+ {
+  "company": "Retym",
+  "greenhouse": [
+   "retym"
+  ],
+  "lever": [
+   "retym"
+  ],
+  "ashby": [
+   "retym"
+  ]
+ },
+ {
+  "company": "Aeluma",
+  "greenhouse": [
+   "aeluma"
+  ],
+  "lever": [
+   "aeluma"
+  ],
+  "ashby": [
+   "aeluma"
+  ]
+ },
+ {
+  "company": "Nexthop AI",
+  "greenhouse": [
+   "nexthop",
+   "nexthop-ai",
+   "nexthopai"
+  ],
+  "lever": [
+   "nexthop",
+   "nexthop-ai",
+   "nexthopai"
+  ],
+  "ashby": [
+   "nexthop",
+   "nexthop-ai",
+   "nexthopai"
+  ]
+ },
+ {
+  "company": "Upscale AI",
+  "greenhouse": [
+   "upscale",
+   "upscale-ai",
+   "upscaleai"
+  ],
+  "lever": [
+   "upscale",
+   "upscale-ai",
+   "upscaleai"
+  ],
+  "ashby": [
+   "upscale",
+   "upscale-ai",
+   "upscaleai"
+  ]
+ },
+ {
+  "company": "Cognichip",
+  "greenhouse": [
+   "cognichip"
+  ],
+  "lever": [
+   "cognichip"
+  ],
+  "ashby": [
+   "cognichip"
+  ]
+ },
+ {
+  "company": "ChipAgents",
+  "greenhouse": [
+   "chipagents"
+  ],
+  "lever": [
+   "chipagents"
+  ],
+  "ashby": [
+   "chipagents"
+  ]
+ },
+ {
+  "company": "Bolt Graphics",
+  "greenhouse": [
+   "bolt",
+   "bolt-graphics",
+   "boltgraphics"
+  ],
+  "lever": [
+   "bolt",
+   "bolt-graphics",
+   "boltgraphics"
+  ],
+  "ashby": [
+   "bolt",
+   "bolt-graphics",
+   "boltgraphics"
+  ]
+ },
+ {
+  "company": "InCore Semiconductors",
+  "greenhouse": [
+   "incore",
+   "incore-semiconductors",
+   "incoresemiconductors"
+  ],
+  "lever": [
+   "incore",
+   "incore-semiconductors",
+   "incoresemiconductors"
+  ],
+  "ashby": [
+   "incore",
+   "incore-semiconductors",
+   "incoresemiconductors"
+  ]
+ },
+ {
+  "company": "Mindgrove",
+  "greenhouse": [
+   "mindgrove"
+  ],
+  "lever": [
+   "mindgrove"
+  ],
+  "ashby": [
+   "mindgrove"
+  ]
+ },
+ {
+  "company": "Ola Krutrim",
+  "greenhouse": [
+   "ola",
+   "ola-krutrim",
+   "olakrutrim"
+  ],
+  "lever": [
+   "ola",
+   "ola-krutrim",
+   "olakrutrim"
+  ],
+  "ashby": [
+   "ola",
+   "ola-krutrim",
+   "olakrutrim"
+  ]
+ },
+ {
+  "company": "Netrasemi",
+  "greenhouse": [
+   "netrasemi"
+  ],
+  "lever": [
+   "netrasemi"
+  ],
+  "ashby": [
+   "netrasemi"
+  ]
+ },
+ {
+  "company": "Saankhya Labs",
+  "greenhouse": [
+   "saankhya",
+   "saankhya-labs",
+   "saankhyalabs"
+  ],
+  "lever": [
+   "saankhya",
+   "saankhya-labs",
+   "saankhyalabs"
+  ],
+  "ashby": [
+   "saankhya",
+   "saankhya-labs",
+   "saankhyalabs"
+  ]
+ },
+ {
+  "company": "Signalchip",
+  "greenhouse": [
+   "signalchip"
+  ],
+  "lever": [
+   "signalchip"
+  ],
+  "ashby": [
+   "signalchip"
+  ]
+ },
+ {
+  "company": "Steradian",
+  "greenhouse": [
+   "steradian"
+  ],
+  "lever": [
+   "steradian"
+  ],
+  "ashby": [
+   "steradian"
+  ]
+ },
+ {
+  "company": "BigEndian Semiconductors",
+  "greenhouse": [
+   "bigendian",
+   "bigendian-semiconductors",
+   "bigendiansemiconductors"
+  ],
+  "lever": [
+   "bigendian",
+   "bigendian-semiconductors",
+   "bigendiansemiconductors"
+  ],
+  "ashby": [
+   "bigendian",
+   "bigendian-semiconductors",
+   "bigendiansemiconductors"
+  ]
+ },
+ {
+  "company": "Microchip",
+  "workday": [
+   "microchiphr/wd1/External",
+   "microchiphr/wd1/Careers",
+   "microchiphr/wd1/External_Careers",
+   "microchiphr/wd1/ExternalCareers",
+   "microchiphr/wd1/Microchiphr_External",
+   "microchiphr/wd1/MicrochiphrCareers",
+   "microchiphr/wd1/Microchiphr_Careers",
+   "microchiphr/wd1/Search",
+   "microchiphr/wd3/External",
+   "microchiphr/wd3/Careers",
+   "microchiphr/wd3/External_Careers",
+   "microchiphr/wd3/ExternalCareers",
+   "microchiphr/wd3/Microchiphr_External",
+   "microchiphr/wd3/MicrochiphrCareers",
+   "microchiphr/wd3/Microchiphr_Careers",
+   "microchiphr/wd3/Search",
+   "microchiphr/wd5/External",
+   "microchiphr/wd5/Careers",
+   "microchiphr/wd5/External_Careers",
+   "microchiphr/wd5/ExternalCareers",
+   "microchiphr/wd5/Microchiphr_External",
+   "microchiphr/wd5/MicrochiphrCareers",
+   "microchiphr/wd5/Microchiphr_Careers",
+   "microchiphr/wd5/Search"
+  ]
+ },
+ {
+  "company": "NXP",
+  "workday": [
+   "nxp/wd1/External",
+   "nxp/wd1/Careers",
+   "nxp/wd1/External_Careers",
+   "nxp/wd1/ExternalCareers",
+   "nxp/wd1/Nxp_External",
+   "nxp/wd1/NxpCareers",
+   "nxp/wd1/Nxp_Careers",
+   "nxp/wd1/Search",
+   "nxp/wd3/External",
+   "nxp/wd3/Careers",
+   "nxp/wd3/External_Careers",
+   "nxp/wd3/ExternalCareers",
+   "nxp/wd3/Nxp_External",
+   "nxp/wd3/NxpCareers",
+   "nxp/wd3/Nxp_Careers",
+   "nxp/wd3/Search",
+   "nxp/wd5/External",
+   "nxp/wd5/Careers",
+   "nxp/wd5/External_Careers",
+   "nxp/wd5/ExternalCareers",
+   "nxp/wd5/Nxp_External",
+   "nxp/wd5/NxpCareers",
+   "nxp/wd5/Nxp_Careers",
+   "nxp/wd5/Search"
+  ]
+ },
+ {
+  "company": "Renesas",
+  "workday": [
+   "renesas/wd1/External",
+   "renesas/wd1/Careers",
+   "renesas/wd1/External_Careers",
+   "renesas/wd1/ExternalCareers",
+   "renesas/wd1/Renesas_External",
+   "renesas/wd1/RenesasCareers",
+   "renesas/wd1/Renesas_Careers",
+   "renesas/wd1/Search",
+   "renesas/wd3/External",
+   "renesas/wd3/Careers",
+   "renesas/wd3/External_Careers",
+   "renesas/wd3/ExternalCareers",
+   "renesas/wd3/Renesas_External",
+   "renesas/wd3/RenesasCareers",
+   "renesas/wd3/Renesas_Careers",
+   "renesas/wd3/Search",
+   "renesas/wd5/External",
+   "renesas/wd5/Careers",
+   "renesas/wd5/External_Careers",
+   "renesas/wd5/ExternalCareers",
+   "renesas/wd5/Renesas_External",
+   "renesas/wd5/RenesasCareers",
+   "renesas/wd5/Renesas_Careers",
+   "renesas/wd5/Search"
+  ]
+ },
+ {
+  "company": "onsemi",
+  "workday": [
+   "onsemi/wd1/External",
+   "onsemi/wd1/Careers",
+   "onsemi/wd1/External_Careers",
+   "onsemi/wd1/ExternalCareers",
+   "onsemi/wd1/Onsemi_External",
+   "onsemi/wd1/OnsemiCareers",
+   "onsemi/wd1/Onsemi_Careers",
+   "onsemi/wd1/Search",
+   "onsemi/wd3/External",
+   "onsemi/wd3/Careers",
+   "onsemi/wd3/External_Careers",
+   "onsemi/wd3/ExternalCareers",
+   "onsemi/wd3/Onsemi_External",
+   "onsemi/wd3/OnsemiCareers",
+   "onsemi/wd3/Onsemi_Careers",
+   "onsemi/wd3/Search",
+   "onsemi/wd5/External",
+   "onsemi/wd5/Careers",
+   "onsemi/wd5/External_Careers",
+   "onsemi/wd5/ExternalCareers",
+   "onsemi/wd5/Onsemi_External",
+   "onsemi/wd5/OnsemiCareers",
+   "onsemi/wd5/Onsemi_Careers",
+   "onsemi/wd5/Search"
+  ]
+ },
+ {
+  "company": "Qorvo",
+  "workday": [
+   "qorvo/wd1/External",
+   "qorvo/wd1/Careers",
+   "qorvo/wd1/External_Careers",
+   "qorvo/wd1/ExternalCareers",
+   "qorvo/wd1/Qorvo_External",
+   "qorvo/wd1/QorvoCareers",
+   "qorvo/wd1/Qorvo_Careers",
+   "qorvo/wd1/Search",
+   "qorvo/wd3/External",
+   "qorvo/wd3/Careers",
+   "qorvo/wd3/External_Careers",
+   "qorvo/wd3/ExternalCareers",
+   "qorvo/wd3/Qorvo_External",
+   "qorvo/wd3/QorvoCareers",
+   "qorvo/wd3/Qorvo_Careers",
+   "qorvo/wd3/Search",
+   "qorvo/wd5/External",
+   "qorvo/wd5/Careers",
+   "qorvo/wd5/External_Careers",
+   "qorvo/wd5/ExternalCareers",
+   "qorvo/wd5/Qorvo_External",
+   "qorvo/wd5/QorvoCareers",
+   "qorvo/wd5/Qorvo_Careers",
+   "qorvo/wd5/Search"
+  ]
+ },
+ {
+  "company": "Skyworks",
+  "workday": [
+   "skyworks/wd1/External",
+   "skyworks/wd1/Careers",
+   "skyworks/wd1/External_Careers",
+   "skyworks/wd1/ExternalCareers",
+   "skyworks/wd1/Skyworks_External",
+   "skyworks/wd1/SkyworksCareers",
+   "skyworks/wd1/Skyworks_Careers",
+   "skyworks/wd1/Search",
+   "skyworks/wd3/External",
+   "skyworks/wd3/Careers",
+   "skyworks/wd3/External_Careers",
+   "skyworks/wd3/ExternalCareers",
+   "skyworks/wd3/Skyworks_External",
+   "skyworks/wd3/SkyworksCareers",
+   "skyworks/wd3/Skyworks_Careers",
+   "skyworks/wd3/Search",
+   "skyworks/wd5/External",
+   "skyworks/wd5/Careers",
+   "skyworks/wd5/External_Careers",
+   "skyworks/wd5/ExternalCareers",
+   "skyworks/wd5/Skyworks_External",
+   "skyworks/wd5/SkyworksCareers",
+   "skyworks/wd5/Skyworks_Careers",
+   "skyworks/wd5/Search"
+  ]
+ },
+ {
+  "company": "Silicon Labs",
+  "workday": [
+   "silabs/wd1/External",
+   "silabs/wd1/Careers",
+   "silabs/wd1/External_Careers",
+   "silabs/wd1/ExternalCareers",
+   "silabs/wd1/Silabs_External",
+   "silabs/wd1/SilabsCareers",
+   "silabs/wd1/Silabs_Careers",
+   "silabs/wd1/Search",
+   "silabs/wd3/External",
+   "silabs/wd3/Careers",
+   "silabs/wd3/External_Careers",
+   "silabs/wd3/ExternalCareers",
+   "silabs/wd3/Silabs_External",
+   "silabs/wd3/SilabsCareers",
+   "silabs/wd3/Silabs_Careers",
+   "silabs/wd3/Search",
+   "silabs/wd5/External",
+   "silabs/wd5/Careers",
+   "silabs/wd5/External_Careers",
+   "silabs/wd5/ExternalCareers",
+   "silabs/wd5/Silabs_External",
+   "silabs/wd5/SilabsCareers",
+   "silabs/wd5/Silabs_Careers",
+   "silabs/wd5/Search"
+  ]
+ },
+ {
+  "company": "Rambus",
+  "workday": [
+   "rambus/wd1/External",
+   "rambus/wd1/Careers",
+   "rambus/wd1/External_Careers",
+   "rambus/wd1/ExternalCareers",
+   "rambus/wd1/Rambus_External",
+   "rambus/wd1/RambusCareers",
+   "rambus/wd1/Rambus_Careers",
+   "rambus/wd1/Search",
+   "rambus/wd3/External",
+   "rambus/wd3/Careers",
+   "rambus/wd3/External_Careers",
+   "rambus/wd3/ExternalCareers",
+   "rambus/wd3/Rambus_External",
+   "rambus/wd3/RambusCareers",
+   "rambus/wd3/Rambus_Careers",
+   "rambus/wd3/Search",
+   "rambus/wd5/External",
+   "rambus/wd5/Careers",
+   "rambus/wd5/External_Careers",
+   "rambus/wd5/ExternalCareers",
+   "rambus/wd5/Rambus_External",
+   "rambus/wd5/RambusCareers",
+   "rambus/wd5/Rambus_Careers",
+   "rambus/wd5/Search"
+  ]
+ },
+ {
+  "company": "Cirrus Logic",
+  "workday": [
+   "cirrus/wd1/External",
+   "cirrus/wd1/Careers",
+   "cirrus/wd1/External_Careers",
+   "cirrus/wd1/ExternalCareers",
+   "cirrus/wd1/Cirrus_External",
+   "cirrus/wd1/CirrusCareers",
+   "cirrus/wd1/Cirrus_Careers",
+   "cirrus/wd1/Search",
+   "cirrus/wd3/External",
+   "cirrus/wd3/Careers",
+   "cirrus/wd3/External_Careers",
+   "cirrus/wd3/ExternalCareers",
+   "cirrus/wd3/Cirrus_External",
+   "cirrus/wd3/CirrusCareers",
+   "cirrus/wd3/Cirrus_Careers",
+   "cirrus/wd3/Search",
+   "cirrus/wd5/External",
+   "cirrus/wd5/Careers",
+   "cirrus/wd5/External_Careers",
+   "cirrus/wd5/ExternalCareers",
+   "cirrus/wd5/Cirrus_External",
+   "cirrus/wd5/CirrusCareers",
+   "cirrus/wd5/Cirrus_Careers",
+   "cirrus/wd5/Search"
+  ]
+ },
+ {
+  "company": "Synaptics",
+  "workday": [
+   "synaptics/wd1/External",
+   "synaptics/wd1/Careers",
+   "synaptics/wd1/External_Careers",
+   "synaptics/wd1/ExternalCareers",
+   "synaptics/wd1/Synaptics_External",
+   "synaptics/wd1/SynapticsCareers",
+   "synaptics/wd1/Synaptics_Careers",
+   "synaptics/wd1/Search",
+   "synaptics/wd3/External",
+   "synaptics/wd3/Careers",
+   "synaptics/wd3/External_Careers",
+   "synaptics/wd3/ExternalCareers",
+   "synaptics/wd3/Synaptics_External",
+   "synaptics/wd3/SynapticsCareers",
+   "synaptics/wd3/Synaptics_Careers",
+   "synaptics/wd3/Search",
+   "synaptics/wd5/External",
+   "synaptics/wd5/Careers",
+   "synaptics/wd5/External_Careers",
+   "synaptics/wd5/ExternalCareers",
+   "synaptics/wd5/Synaptics_External",
+   "synaptics/wd5/SynapticsCareers",
+   "synaptics/wd5/Synaptics_Careers",
+   "synaptics/wd5/Search"
+  ]
+ },
+ {
+  "company": "Lattice",
+  "workday": [
+   "lattice/wd1/External",
+   "lattice/wd1/Careers",
+   "lattice/wd1/External_Careers",
+   "lattice/wd1/ExternalCareers",
+   "lattice/wd1/Lattice_External",
+   "lattice/wd1/LatticeCareers",
+   "lattice/wd1/Lattice_Careers",
+   "lattice/wd1/Search",
+   "lattice/wd3/External",
+   "lattice/wd3/Careers",
+   "lattice/wd3/External_Careers",
+   "lattice/wd3/ExternalCareers",
+   "lattice/wd3/Lattice_External",
+   "lattice/wd3/LatticeCareers",
+   "lattice/wd3/Lattice_Careers",
+   "lattice/wd3/Search",
+   "lattice/wd5/External",
+   "lattice/wd5/Careers",
+   "lattice/wd5/External_Careers",
+   "lattice/wd5/ExternalCareers",
+   "lattice/wd5/Lattice_External",
+   "lattice/wd5/LatticeCareers",
+   "lattice/wd5/Lattice_Careers",
+   "lattice/wd5/Search"
+  ]
+ },
+ {
+  "company": "Ambarella",
+  "workday": [
+   "ambarella/wd1/External",
+   "ambarella/wd1/Careers",
+   "ambarella/wd1/External_Careers",
+   "ambarella/wd1/ExternalCareers",
+   "ambarella/wd1/Ambarella_External",
+   "ambarella/wd1/AmbarellaCareers",
+   "ambarella/wd1/Ambarella_Careers",
+   "ambarella/wd1/Search",
+   "ambarella/wd3/External",
+   "ambarella/wd3/Careers",
+   "ambarella/wd3/External_Careers",
+   "ambarella/wd3/ExternalCareers",
+   "ambarella/wd3/Ambarella_External",
+   "ambarella/wd3/AmbarellaCareers",
+   "ambarella/wd3/Ambarella_Careers",
+   "ambarella/wd3/Search",
+   "ambarella/wd5/External",
+   "ambarella/wd5/Careers",
+   "ambarella/wd5/External_Careers",
+   "ambarella/wd5/ExternalCareers",
+   "ambarella/wd5/Ambarella_External",
+   "ambarella/wd5/AmbarellaCareers",
+   "ambarella/wd5/Ambarella_Careers",
+   "ambarella/wd5/Search"
+  ]
+ },
+ {
+  "company": "MaxLinear",
+  "workday": [
+   "maxlinear/wd1/External",
+   "maxlinear/wd1/Careers",
+   "maxlinear/wd1/External_Careers",
+   "maxlinear/wd1/ExternalCareers",
+   "maxlinear/wd1/Maxlinear_External",
+   "maxlinear/wd1/MaxlinearCareers",
+   "maxlinear/wd1/Maxlinear_Careers",
+   "maxlinear/wd1/Search",
+   "maxlinear/wd3/External",
+   "maxlinear/wd3/Careers",
+   "maxlinear/wd3/External_Careers",
+   "maxlinear/wd3/ExternalCareers",
+   "maxlinear/wd3/Maxlinear_External",
+   "maxlinear/wd3/MaxlinearCareers",
+   "maxlinear/wd3/Maxlinear_Careers",
+   "maxlinear/wd3/Search",
+   "maxlinear/wd5/External",
+   "maxlinear/wd5/Careers",
+   "maxlinear/wd5/External_Careers",
+   "maxlinear/wd5/ExternalCareers",
+   "maxlinear/wd5/Maxlinear_External",
+   "maxlinear/wd5/MaxlinearCareers",
+   "maxlinear/wd5/Maxlinear_Careers",
+   "maxlinear/wd5/Search"
+  ]
+ },
+ {
+  "company": "Semtech",
+  "workday": [
+   "semtech/wd1/External",
+   "semtech/wd1/Careers",
+   "semtech/wd1/External_Careers",
+   "semtech/wd1/ExternalCareers",
+   "semtech/wd1/Semtech_External",
+   "semtech/wd1/SemtechCareers",
+   "semtech/wd1/Semtech_Careers",
+   "semtech/wd1/Search",
+   "semtech/wd3/External",
+   "semtech/wd3/Careers",
+   "semtech/wd3/External_Careers",
+   "semtech/wd3/ExternalCareers",
+   "semtech/wd3/Semtech_External",
+   "semtech/wd3/SemtechCareers",
+   "semtech/wd3/Semtech_Careers",
+   "semtech/wd3/Search",
+   "semtech/wd5/External",
+   "semtech/wd5/Careers",
+   "semtech/wd5/External_Careers",
+   "semtech/wd5/ExternalCareers",
+   "semtech/wd5/Semtech_External",
+   "semtech/wd5/SemtechCareers",
+   "semtech/wd5/Semtech_Careers",
+   "semtech/wd5/Search"
+  ]
+ },
+ {
+  "company": "MACOM",
+  "workday": [
+   "macom/wd1/External",
+   "macom/wd1/Careers",
+   "macom/wd1/External_Careers",
+   "macom/wd1/ExternalCareers",
+   "macom/wd1/Macom_External",
+   "macom/wd1/MacomCareers",
+   "macom/wd1/Macom_Careers",
+   "macom/wd1/Search",
+   "macom/wd3/External",
+   "macom/wd3/Careers",
+   "macom/wd3/External_Careers",
+   "macom/wd3/ExternalCareers",
+   "macom/wd3/Macom_External",
+   "macom/wd3/MacomCareers",
+   "macom/wd3/Macom_Careers",
+   "macom/wd3/Search",
+   "macom/wd5/External",
+   "macom/wd5/Careers",
+   "macom/wd5/External_Careers",
+   "macom/wd5/ExternalCareers",
+   "macom/wd5/Macom_External",
+   "macom/wd5/MacomCareers",
+   "macom/wd5/Macom_Careers",
+   "macom/wd5/Search"
+  ]
+ },
+ {
+  "company": "Monolithic Power",
+  "workday": [
+   "monolithicpower/wd1/External",
+   "monolithicpower/wd1/Careers",
+   "monolithicpower/wd1/External_Careers",
+   "monolithicpower/wd1/ExternalCareers",
+   "monolithicpower/wd1/Monolithicpower_External",
+   "monolithicpower/wd1/MonolithicpowerCareers",
+   "monolithicpower/wd1/Monolithicpower_Careers",
+   "monolithicpower/wd1/Search",
+   "monolithicpower/wd3/External",
+   "monolithicpower/wd3/Careers",
+   "monolithicpower/wd3/External_Careers",
+   "monolithicpower/wd3/ExternalCareers",
+   "monolithicpower/wd3/Monolithicpower_External",
+   "monolithicpower/wd3/MonolithicpowerCareers",
+   "monolithicpower/wd3/Monolithicpower_Careers",
+   "monolithicpower/wd3/Search",
+   "monolithicpower/wd5/External",
+   "monolithicpower/wd5/Careers",
+   "monolithicpower/wd5/External_Careers",
+   "monolithicpower/wd5/ExternalCareers",
+   "monolithicpower/wd5/Monolithicpower_External",
+   "monolithicpower/wd5/MonolithicpowerCareers",
+   "monolithicpower/wd5/Monolithicpower_Careers",
+   "monolithicpower/wd5/Search"
+  ]
+ },
+ {
+  "company": "Infineon",
+  "workday": [
+   "infineon/wd1/External",
+   "infineon/wd1/Careers",
+   "infineon/wd1/External_Careers",
+   "infineon/wd1/ExternalCareers",
+   "infineon/wd1/Infineon_External",
+   "infineon/wd1/InfineonCareers",
+   "infineon/wd1/Infineon_Careers",
+   "infineon/wd1/Search",
+   "infineon/wd3/External",
+   "infineon/wd3/Careers",
+   "infineon/wd3/External_Careers",
+   "infineon/wd3/ExternalCareers",
+   "infineon/wd3/Infineon_External",
+   "infineon/wd3/InfineonCareers",
+   "infineon/wd3/Infineon_Careers",
+   "infineon/wd3/Search",
+   "infineon/wd5/External",
+   "infineon/wd5/Careers",
+   "infineon/wd5/External_Careers",
+   "infineon/wd5/ExternalCareers",
+   "infineon/wd5/Infineon_External",
+   "infineon/wd5/InfineonCareers",
+   "infineon/wd5/Infineon_Careers",
+   "infineon/wd5/Search"
+  ]
+ },
+ {
+  "company": "STMicroelectronics",
+  "workday": [
+   "st/wd1/External",
+   "st/wd1/Careers",
+   "st/wd1/External_Careers",
+   "st/wd1/ExternalCareers",
+   "st/wd1/St_External",
+   "st/wd1/StCareers",
+   "st/wd1/St_Careers",
+   "st/wd1/Search",
+   "st/wd3/External",
+   "st/wd3/Careers",
+   "st/wd3/External_Careers",
+   "st/wd3/ExternalCareers",
+   "st/wd3/St_External",
+   "st/wd3/StCareers",
+   "st/wd3/St_Careers",
+   "st/wd3/Search",
+   "st/wd5/External",
+   "st/wd5/Careers",
+   "st/wd5/External_Careers",
+   "st/wd5/ExternalCareers",
+   "st/wd5/St_External",
+   "st/wd5/StCareers",
+   "st/wd5/St_Careers",
+   "st/wd5/Search"
+  ]
+ },
+ {
+  "company": "Texas Instruments",
+  "workday": [
+   "ti/wd1/External",
+   "ti/wd1/Careers",
+   "ti/wd1/External_Careers",
+   "ti/wd1/ExternalCareers",
+   "ti/wd1/Ti_External",
+   "ti/wd1/TiCareers",
+   "ti/wd1/Ti_Careers",
+   "ti/wd1/Search",
+   "ti/wd3/External",
+   "ti/wd3/Careers",
+   "ti/wd3/External_Careers",
+   "ti/wd3/ExternalCareers",
+   "ti/wd3/Ti_External",
+   "ti/wd3/TiCareers",
+   "ti/wd3/Ti_Careers",
+   "ti/wd3/Search",
+   "ti/wd5/External",
+   "ti/wd5/Careers",
+   "ti/wd5/External_Careers",
+   "ti/wd5/ExternalCareers",
+   "ti/wd5/Ti_External",
+   "ti/wd5/TiCareers",
+   "ti/wd5/Ti_Careers",
+   "ti/wd5/Search"
+  ]
+ },
+ {
+  "company": "Qualcomm",
+  "workday": [
+   "qualcomm/wd1/External",
+   "qualcomm/wd1/Careers",
+   "qualcomm/wd1/External_Careers",
+   "qualcomm/wd1/ExternalCareers",
+   "qualcomm/wd1/Qualcomm_External",
+   "qualcomm/wd1/QualcommCareers",
+   "qualcomm/wd1/Qualcomm_Careers",
+   "qualcomm/wd1/Search",
+   "qualcomm/wd3/External",
+   "qualcomm/wd3/Careers",
+   "qualcomm/wd3/External_Careers",
+   "qualcomm/wd3/ExternalCareers",
+   "qualcomm/wd3/Qualcomm_External",
+   "qualcomm/wd3/QualcommCareers",
+   "qualcomm/wd3/Qualcomm_Careers",
+   "qualcomm/wd3/Search",
+   "qualcomm/wd5/External",
+   "qualcomm/wd5/Careers",
+   "qualcomm/wd5/External_Careers",
+   "qualcomm/wd5/ExternalCareers",
+   "qualcomm/wd5/Qualcomm_External",
+   "qualcomm/wd5/QualcommCareers",
+   "qualcomm/wd5/Qualcomm_Careers",
+   "qualcomm/wd5/Search"
+  ]
+ },
+ {
+  "company": "Western Digital",
+  "workday": [
+   "wdc/wd1/External",
+   "wdc/wd1/Careers",
+   "wdc/wd1/External_Careers",
+   "wdc/wd1/ExternalCareers",
+   "wdc/wd1/Wdc_External",
+   "wdc/wd1/WdcCareers",
+   "wdc/wd1/Wdc_Careers",
+   "wdc/wd1/Search",
+   "wdc/wd3/External",
+   "wdc/wd3/Careers",
+   "wdc/wd3/External_Careers",
+   "wdc/wd3/ExternalCareers",
+   "wdc/wd3/Wdc_External",
+   "wdc/wd3/WdcCareers",
+   "wdc/wd3/Wdc_Careers",
+   "wdc/wd3/Search",
+   "wdc/wd5/External",
+   "wdc/wd5/Careers",
+   "wdc/wd5/External_Careers",
+   "wdc/wd5/ExternalCareers",
+   "wdc/wd5/Wdc_External",
+   "wdc/wd5/WdcCareers",
+   "wdc/wd5/Wdc_Careers",
+   "wdc/wd5/Search"
+  ]
+ },
+ {
+  "company": "Seagate",
+  "workday": [
+   "seagatecareers/wd1/External",
+   "seagatecareers/wd1/Careers",
+   "seagatecareers/wd1/External_Careers",
+   "seagatecareers/wd1/ExternalCareers",
+   "seagatecareers/wd1/Seagatecareers_External",
+   "seagatecareers/wd1/SeagatecareersCareers",
+   "seagatecareers/wd1/Seagatecareers_Careers",
+   "seagatecareers/wd1/Search",
+   "seagatecareers/wd3/External",
+   "seagatecareers/wd3/Careers",
+   "seagatecareers/wd3/External_Careers",
+   "seagatecareers/wd3/ExternalCareers",
+   "seagatecareers/wd3/Seagatecareers_External",
+   "seagatecareers/wd3/SeagatecareersCareers",
+   "seagatecareers/wd3/Seagatecareers_Careers",
+   "seagatecareers/wd3/Search",
+   "seagatecareers/wd5/External",
+   "seagatecareers/wd5/Careers",
+   "seagatecareers/wd5/External_Careers",
+   "seagatecareers/wd5/ExternalCareers",
+   "seagatecareers/wd5/Seagatecareers_External",
+   "seagatecareers/wd5/SeagatecareersCareers",
+   "seagatecareers/wd5/Seagatecareers_Careers",
+   "seagatecareers/wd5/Search"
+  ]
+ },
+ {
+  "company": "SK hynix",
+  "workday": [
+   "skhynix/wd1/External",
+   "skhynix/wd1/Careers",
+   "skhynix/wd1/External_Careers",
+   "skhynix/wd1/ExternalCareers",
+   "skhynix/wd1/Skhynix_External",
+   "skhynix/wd1/SkhynixCareers",
+   "skhynix/wd1/Skhynix_Careers",
+   "skhynix/wd1/Search",
+   "skhynix/wd3/External",
+   "skhynix/wd3/Careers",
+   "skhynix/wd3/External_Careers",
+   "skhynix/wd3/ExternalCareers",
+   "skhynix/wd3/Skhynix_External",
+   "skhynix/wd3/SkhynixCareers",
+   "skhynix/wd3/Skhynix_Careers",
+   "skhynix/wd3/Search",
+   "skhynix/wd5/External",
+   "skhynix/wd5/Careers",
+   "skhynix/wd5/External_Careers",
+   "skhynix/wd5/ExternalCareers",
+   "skhynix/wd5/Skhynix_External",
+   "skhynix/wd5/SkhynixCareers",
+   "skhynix/wd5/Skhynix_Careers",
+   "skhynix/wd5/Search"
+  ]
+ },
+ {
+  "company": "Wolfspeed",
+  "workday": [
+   "wolfspeed/wd1/External",
+   "wolfspeed/wd1/Careers",
+   "wolfspeed/wd1/External_Careers",
+   "wolfspeed/wd1/ExternalCareers",
+   "wolfspeed/wd1/Wolfspeed_External",
+   "wolfspeed/wd1/WolfspeedCareers",
+   "wolfspeed/wd1/Wolfspeed_Careers",
+   "wolfspeed/wd1/Search",
+   "wolfspeed/wd3/External",
+   "wolfspeed/wd3/Careers",
+   "wolfspeed/wd3/External_Careers",
+   "wolfspeed/wd3/ExternalCareers",
+   "wolfspeed/wd3/Wolfspeed_External",
+   "wolfspeed/wd3/WolfspeedCareers",
+   "wolfspeed/wd3/Wolfspeed_Careers",
+   "wolfspeed/wd3/Search",
+   "wolfspeed/wd5/External",
+   "wolfspeed/wd5/Careers",
+   "wolfspeed/wd5/External_Careers",
+   "wolfspeed/wd5/ExternalCareers",
+   "wolfspeed/wd5/Wolfspeed_External",
+   "wolfspeed/wd5/WolfspeedCareers",
+   "wolfspeed/wd5/Wolfspeed_Careers",
+   "wolfspeed/wd5/Search"
+  ]
+ },
+ {
+  "company": "Allegro Microsystems",
+  "workday": [
+   "allegromicro/wd1/External",
+   "allegromicro/wd1/Careers",
+   "allegromicro/wd1/External_Careers",
+   "allegromicro/wd1/ExternalCareers",
+   "allegromicro/wd1/Allegromicro_External",
+   "allegromicro/wd1/AllegromicroCareers",
+   "allegromicro/wd1/Allegromicro_Careers",
+   "allegromicro/wd1/Search",
+   "allegromicro/wd3/External",
+   "allegromicro/wd3/Careers",
+   "allegromicro/wd3/External_Careers",
+   "allegromicro/wd3/ExternalCareers",
+   "allegromicro/wd3/Allegromicro_External",
+   "allegromicro/wd3/AllegromicroCareers",
+   "allegromicro/wd3/Allegromicro_Careers",
+   "allegromicro/wd3/Search",
+   "allegromicro/wd5/External",
+   "allegromicro/wd5/Careers",
+   "allegromicro/wd5/External_Careers",
+   "allegromicro/wd5/ExternalCareers",
+   "allegromicro/wd5/Allegromicro_External",
+   "allegromicro/wd5/AllegromicroCareers",
+   "allegromicro/wd5/Allegromicro_Careers",
+   "allegromicro/wd5/Search"
+  ]
+ },
+ {
+  "company": "Coherent",
+  "workday": [
+   "coherent/wd1/External",
+   "coherent/wd1/Careers",
+   "coherent/wd1/External_Careers",
+   "coherent/wd1/ExternalCareers",
+   "coherent/wd1/Coherent_External",
+   "coherent/wd1/CoherentCareers",
+   "coherent/wd1/Coherent_Careers",
+   "coherent/wd1/Search",
+   "coherent/wd3/External",
+   "coherent/wd3/Careers",
+   "coherent/wd3/External_Careers",
+   "coherent/wd3/ExternalCareers",
+   "coherent/wd3/Coherent_External",
+   "coherent/wd3/CoherentCareers",
+   "coherent/wd3/Coherent_Careers",
+   "coherent/wd3/Search",
+   "coherent/wd5/External",
+   "coherent/wd5/Careers",
+   "coherent/wd5/External_Careers",
+   "coherent/wd5/ExternalCareers",
+   "coherent/wd5/Coherent_External",
+   "coherent/wd5/CoherentCareers",
+   "coherent/wd5/Coherent_Careers",
+   "coherent/wd5/Search"
+  ]
+ },
+ {
+  "company": "Ciena",
+  "workday": [
+   "ciena/wd1/External",
+   "ciena/wd1/Careers",
+   "ciena/wd1/External_Careers",
+   "ciena/wd1/ExternalCareers",
+   "ciena/wd1/Ciena_External",
+   "ciena/wd1/CienaCareers",
+   "ciena/wd1/Ciena_Careers",
+   "ciena/wd1/Search",
+   "ciena/wd3/External",
+   "ciena/wd3/Careers",
+   "ciena/wd3/External_Careers",
+   "ciena/wd3/ExternalCareers",
+   "ciena/wd3/Ciena_External",
+   "ciena/wd3/CienaCareers",
+   "ciena/wd3/Ciena_Careers",
+   "ciena/wd3/Search",
+   "ciena/wd5/External",
+   "ciena/wd5/Careers",
+   "ciena/wd5/External_Careers",
+   "ciena/wd5/ExternalCareers",
+   "ciena/wd5/Ciena_External",
+   "ciena/wd5/CienaCareers",
+   "ciena/wd5/Ciena_Careers",
+   "ciena/wd5/Search"
+  ]
+ },
+ {
+  "company": "Juniper",
+  "workday": [
+   "juniper/wd1/External",
+   "juniper/wd1/Careers",
+   "juniper/wd1/External_Careers",
+   "juniper/wd1/ExternalCareers",
+   "juniper/wd1/Juniper_External",
+   "juniper/wd1/JuniperCareers",
+   "juniper/wd1/Juniper_Careers",
+   "juniper/wd1/Search",
+   "juniper/wd3/External",
+   "juniper/wd3/Careers",
+   "juniper/wd3/External_Careers",
+   "juniper/wd3/ExternalCareers",
+   "juniper/wd3/Juniper_External",
+   "juniper/wd3/JuniperCareers",
+   "juniper/wd3/Juniper_Careers",
+   "juniper/wd3/Search",
+   "juniper/wd5/External",
+   "juniper/wd5/Careers",
+   "juniper/wd5/External_Careers",
+   "juniper/wd5/ExternalCareers",
+   "juniper/wd5/Juniper_External",
+   "juniper/wd5/JuniperCareers",
+   "juniper/wd5/Juniper_Careers",
+   "juniper/wd5/Search"
+  ]
+ },
+ {
+  "company": "Cisco",
+  "workday": [
+   "cisco/wd1/External",
+   "cisco/wd1/Careers",
+   "cisco/wd1/External_Careers",
+   "cisco/wd1/ExternalCareers",
+   "cisco/wd1/Cisco_External",
+   "cisco/wd1/CiscoCareers",
+   "cisco/wd1/Cisco_Careers",
+   "cisco/wd1/Search",
+   "cisco/wd3/External",
+   "cisco/wd3/Careers",
+   "cisco/wd3/External_Careers",
+   "cisco/wd3/ExternalCareers",
+   "cisco/wd3/Cisco_External",
+   "cisco/wd3/CiscoCareers",
+   "cisco/wd3/Cisco_Careers",
+   "cisco/wd3/Search",
+   "cisco/wd5/External",
+   "cisco/wd5/Careers",
+   "cisco/wd5/External_Careers",
+   "cisco/wd5/ExternalCareers",
+   "cisco/wd5/Cisco_External",
+   "cisco/wd5/CiscoCareers",
+   "cisco/wd5/Cisco_Careers",
+   "cisco/wd5/Search"
+  ]
+ },
+ {
+  "company": "Arista",
+  "workday": [
+   "arista/wd1/External",
+   "arista/wd1/Careers",
+   "arista/wd1/External_Careers",
+   "arista/wd1/ExternalCareers",
+   "arista/wd1/Arista_External",
+   "arista/wd1/AristaCareers",
+   "arista/wd1/Arista_Careers",
+   "arista/wd1/Search",
+   "arista/wd3/External",
+   "arista/wd3/Careers",
+   "arista/wd3/External_Careers",
+   "arista/wd3/ExternalCareers",
+   "arista/wd3/Arista_External",
+   "arista/wd3/AristaCareers",
+   "arista/wd3/Arista_Careers",
+   "arista/wd3/Search",
+   "arista/wd5/External",
+   "arista/wd5/Careers",
+   "arista/wd5/External_Careers",
+   "arista/wd5/ExternalCareers",
+   "arista/wd5/Arista_External",
+   "arista/wd5/AristaCareers",
+   "arista/wd5/Arista_Careers",
+   "arista/wd5/Search"
+  ]
+ },
+ {
+  "company": "Keysight",
+  "workday": [
+   "keysight/wd1/External",
+   "keysight/wd1/Careers",
+   "keysight/wd1/External_Careers",
+   "keysight/wd1/ExternalCareers",
+   "keysight/wd1/Keysight_External",
+   "keysight/wd1/KeysightCareers",
+   "keysight/wd1/Keysight_Careers",
+   "keysight/wd1/Search",
+   "keysight/wd3/External",
+   "keysight/wd3/Careers",
+   "keysight/wd3/External_Careers",
+   "keysight/wd3/ExternalCareers",
+   "keysight/wd3/Keysight_External",
+   "keysight/wd3/KeysightCareers",
+   "keysight/wd3/Keysight_Careers",
+   "keysight/wd3/Search",
+   "keysight/wd5/External",
+   "keysight/wd5/Careers",
+   "keysight/wd5/External_Careers",
+   "keysight/wd5/ExternalCareers",
+   "keysight/wd5/Keysight_External",
+   "keysight/wd5/KeysightCareers",
+   "keysight/wd5/Keysight_Careers",
+   "keysight/wd5/Search"
+  ]
+ },
+ {
+  "company": "Teradyne",
+  "workday": [
+   "teradyne/wd1/External",
+   "teradyne/wd1/Careers",
+   "teradyne/wd1/External_Careers",
+   "teradyne/wd1/ExternalCareers",
+   "teradyne/wd1/Teradyne_External",
+   "teradyne/wd1/TeradyneCareers",
+   "teradyne/wd1/Teradyne_Careers",
+   "teradyne/wd1/Search",
+   "teradyne/wd3/External",
+   "teradyne/wd3/Careers",
+   "teradyne/wd3/External_Careers",
+   "teradyne/wd3/ExternalCareers",
+   "teradyne/wd3/Teradyne_External",
+   "teradyne/wd3/TeradyneCareers",
+   "teradyne/wd3/Teradyne_Careers",
+   "teradyne/wd3/Search",
+   "teradyne/wd5/External",
+   "teradyne/wd5/Careers",
+   "teradyne/wd5/External_Careers",
+   "teradyne/wd5/ExternalCareers",
+   "teradyne/wd5/Teradyne_External",
+   "teradyne/wd5/TeradyneCareers",
+   "teradyne/wd5/Teradyne_Careers",
+   "teradyne/wd5/Search"
+  ]
+ },
+ {
+  "company": "Lam Research",
+  "workday": [
+   "lamresearch/wd1/External",
+   "lamresearch/wd1/Careers",
+   "lamresearch/wd1/External_Careers",
+   "lamresearch/wd1/ExternalCareers",
+   "lamresearch/wd1/Lamresearch_External",
+   "lamresearch/wd1/LamresearchCareers",
+   "lamresearch/wd1/Lamresearch_Careers",
+   "lamresearch/wd1/Search",
+   "lamresearch/wd3/External",
+   "lamresearch/wd3/Careers",
+   "lamresearch/wd3/External_Careers",
+   "lamresearch/wd3/ExternalCareers",
+   "lamresearch/wd3/Lamresearch_External",
+   "lamresearch/wd3/LamresearchCareers",
+   "lamresearch/wd3/Lamresearch_Careers",
+   "lamresearch/wd3/Search",
+   "lamresearch/wd5/External",
+   "lamresearch/wd5/Careers",
+   "lamresearch/wd5/External_Careers",
+   "lamresearch/wd5/ExternalCareers",
+   "lamresearch/wd5/Lamresearch_External",
+   "lamresearch/wd5/LamresearchCareers",
+   "lamresearch/wd5/Lamresearch_Careers",
+   "lamresearch/wd5/Search"
+  ]
+ },
+ {
+  "company": "Synopsys",
+  "workday": [
+   "synopsys/wd1/External",
+   "synopsys/wd1/Careers",
+   "synopsys/wd1/External_Careers",
+   "synopsys/wd1/ExternalCareers",
+   "synopsys/wd1/Synopsys_External",
+   "synopsys/wd1/SynopsysCareers",
+   "synopsys/wd1/Synopsys_Careers",
+   "synopsys/wd1/Search",
+   "synopsys/wd3/External",
+   "synopsys/wd3/Careers",
+   "synopsys/wd3/External_Careers",
+   "synopsys/wd3/ExternalCareers",
+   "synopsys/wd3/Synopsys_External",
+   "synopsys/wd3/SynopsysCareers",
+   "synopsys/wd3/Synopsys_Careers",
+   "synopsys/wd3/Search",
+   "synopsys/wd5/External",
+   "synopsys/wd5/Careers",
+   "synopsys/wd5/External_Careers",
+   "synopsys/wd5/ExternalCareers",
+   "synopsys/wd5/Synopsys_External",
+   "synopsys/wd5/SynopsysCareers",
+   "synopsys/wd5/Synopsys_Careers",
+   "synopsys/wd5/Search"
+  ]
+ },
+ {
+  "company": "Siemens",
+  "workday": [
+   "siemens/wd1/External",
+   "siemens/wd1/Careers",
+   "siemens/wd1/External_Careers",
+   "siemens/wd1/ExternalCareers",
+   "siemens/wd1/Siemens_External",
+   "siemens/wd1/SiemensCareers",
+   "siemens/wd1/Siemens_Careers",
+   "siemens/wd1/Search",
+   "siemens/wd3/External",
+   "siemens/wd3/Careers",
+   "siemens/wd3/External_Careers",
+   "siemens/wd3/ExternalCareers",
+   "siemens/wd3/Siemens_External",
+   "siemens/wd3/SiemensCareers",
+   "siemens/wd3/Siemens_Careers",
+   "siemens/wd3/Search",
+   "siemens/wd5/External",
+   "siemens/wd5/Careers",
+   "siemens/wd5/External_Careers",
+   "siemens/wd5/ExternalCareers",
+   "siemens/wd5/Siemens_External",
+   "siemens/wd5/SiemensCareers",
+   "siemens/wd5/Siemens_Careers",
+   "siemens/wd5/Search"
+  ]
+ },
+ {
+  "company": "AMD",
+  "workday": [
+   "amd/wd1/External",
+   "amd/wd1/Careers",
+   "amd/wd1/External_Careers",
+   "amd/wd1/ExternalCareers",
+   "amd/wd1/Amd_External",
+   "amd/wd1/AmdCareers",
+   "amd/wd1/Amd_Careers",
+   "amd/wd1/Search",
+   "amd/wd3/External",
+   "amd/wd3/Careers",
+   "amd/wd3/External_Careers",
+   "amd/wd3/ExternalCareers",
+   "amd/wd3/Amd_External",
+   "amd/wd3/AmdCareers",
+   "amd/wd3/Amd_Careers",
+   "amd/wd3/Search",
+   "amd/wd5/External",
+   "amd/wd5/Careers",
+   "amd/wd5/External_Careers",
+   "amd/wd5/ExternalCareers",
+   "amd/wd5/Amd_External",
+   "amd/wd5/AmdCareers",
+   "amd/wd5/Amd_Careers",
+   "amd/wd5/Search"
+  ]
+ },
+ {
+  "company": "Arm",
+  "workday": [
+   "arm/wd1/External",
+   "arm/wd1/Careers",
+   "arm/wd1/External_Careers",
+   "arm/wd1/ExternalCareers",
+   "arm/wd1/Arm_External",
+   "arm/wd1/ArmCareers",
+   "arm/wd1/Arm_Careers",
+   "arm/wd1/Search",
+   "arm/wd3/External",
+   "arm/wd3/Careers",
+   "arm/wd3/External_Careers",
+   "arm/wd3/ExternalCareers",
+   "arm/wd3/Arm_External",
+   "arm/wd3/ArmCareers",
+   "arm/wd3/Arm_Careers",
+   "arm/wd3/Search",
+   "arm/wd5/External",
+   "arm/wd5/Careers",
+   "arm/wd5/External_Careers",
+   "arm/wd5/ExternalCareers",
+   "arm/wd5/Arm_External",
+   "arm/wd5/ArmCareers",
+   "arm/wd5/Arm_Careers",
+   "arm/wd5/Search"
+  ]
+ },
+ {
+  "company": "Infinera",
+  "workday": [
+   "infinera/wd1/External",
+   "infinera/wd1/Careers",
+   "infinera/wd1/External_Careers",
+   "infinera/wd1/ExternalCareers",
+   "infinera/wd1/Infinera_External",
+   "infinera/wd1/InfineraCareers",
+   "infinera/wd1/Infinera_Careers",
+   "infinera/wd1/Search",
+   "infinera/wd3/External",
+   "infinera/wd3/Careers",
+   "infinera/wd3/External_Careers",
+   "infinera/wd3/ExternalCareers",
+   "infinera/wd3/Infinera_External",
+   "infinera/wd3/InfineraCareers",
+   "infinera/wd3/Infinera_Careers",
+   "infinera/wd3/Search",
+   "infinera/wd5/External",
+   "infinera/wd5/Careers",
+   "infinera/wd5/External_Careers",
+   "infinera/wd5/ExternalCareers",
+   "infinera/wd5/Infinera_External",
+   "infinera/wd5/InfineraCareers",
+   "infinera/wd5/Infinera_Careers",
+   "infinera/wd5/Search"
+  ]
+ },
+ {
+  "company": "Credo",
+  "workday": [
+   "credosemi/wd1/External",
+   "credosemi/wd1/Careers",
+   "credosemi/wd1/External_Careers",
+   "credosemi/wd1/ExternalCareers",
+   "credosemi/wd1/Credosemi_External",
+   "credosemi/wd1/CredosemiCareers",
+   "credosemi/wd1/Credosemi_Careers",
+   "credosemi/wd1/Search",
+   "credosemi/wd3/External",
+   "credosemi/wd3/Careers",
+   "credosemi/wd3/External_Careers",
+   "credosemi/wd3/ExternalCareers",
+   "credosemi/wd3/Credosemi_External",
+   "credosemi/wd3/CredosemiCareers",
+   "credosemi/wd3/Credosemi_Careers",
+   "credosemi/wd3/Search",
+   "credosemi/wd5/External",
+   "credosemi/wd5/Careers",
+   "credosemi/wd5/External_Careers",
+   "credosemi/wd5/ExternalCareers",
+   "credosemi/wd5/Credosemi_External",
+   "credosemi/wd5/CredosemiCareers",
+   "credosemi/wd5/Credosemi_Careers",
+   "credosemi/wd5/Search"
+  ]
+ },
+ {
+  "company": "SiTime",
+  "workday": [
+   "sitime/wd1/External",
+   "sitime/wd1/Careers",
+   "sitime/wd1/External_Careers",
+   "sitime/wd1/ExternalCareers",
+   "sitime/wd1/Sitime_External",
+   "sitime/wd1/SitimeCareers",
+   "sitime/wd1/Sitime_Careers",
+   "sitime/wd1/Search",
+   "sitime/wd3/External",
+   "sitime/wd3/Careers",
+   "sitime/wd3/External_Careers",
+   "sitime/wd3/ExternalCareers",
+   "sitime/wd3/Sitime_External",
+   "sitime/wd3/SitimeCareers",
+   "sitime/wd3/Sitime_Careers",
+   "sitime/wd3/Search",
+   "sitime/wd5/External",
+   "sitime/wd5/Careers",
+   "sitime/wd5/External_Careers",
+   "sitime/wd5/ExternalCareers",
+   "sitime/wd5/Sitime_External",
+   "sitime/wd5/SitimeCareers",
+   "sitime/wd5/Sitime_Careers",
+   "sitime/wd5/Search"
+  ]
+ },
+ {
+  "company": "Pure Storage",
+  "workday": [
+   "purestorage/wd1/External",
+   "purestorage/wd1/Careers",
+   "purestorage/wd1/External_Careers",
+   "purestorage/wd1/ExternalCareers",
+   "purestorage/wd1/Purestorage_External",
+   "purestorage/wd1/PurestorageCareers",
+   "purestorage/wd1/Purestorage_Careers",
+   "purestorage/wd1/Search",
+   "purestorage/wd3/External",
+   "purestorage/wd3/Careers",
+   "purestorage/wd3/External_Careers",
+   "purestorage/wd3/ExternalCareers",
+   "purestorage/wd3/Purestorage_External",
+   "purestorage/wd3/PurestorageCareers",
+   "purestorage/wd3/Purestorage_Careers",
+   "purestorage/wd3/Search",
+   "purestorage/wd5/External",
+   "purestorage/wd5/Careers",
+   "purestorage/wd5/External_Careers",
+   "purestorage/wd5/ExternalCareers",
+   "purestorage/wd5/Purestorage_External",
+   "purestorage/wd5/PurestorageCareers",
+   "purestorage/wd5/Purestorage_Careers",
+   "purestorage/wd5/Search"
+  ]
+ }
+]

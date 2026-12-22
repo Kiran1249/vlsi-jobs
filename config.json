@@ -249,6 +249,51 @@
       "type": "lever",
       "company": "Eliyan",
       "token": "eliyan"
+    },
+    {
+      "type": "ashby",
+      "company": "Axelera AI",
+      "token": "axelera"
+    },
+    {
+      "type": "ashby",
+      "company": "Quadric",
+      "token": "quadric"
+    },
+    {
+      "type": "ashby",
+      "company": "MatX",
+      "token": "matx"
+    },
+    {
+      "type": "greenhouse",
+      "company": "Graphcore",
+      "token": "graphcore"
+    },
+    {
+      "type": "ashby",
+      "company": "Normal Computing",
+      "token": "normalcomputing"
+    },
+    {
+      "type": "ashby",
+      "company": "Fractile",
+      "token": "fractile"
+    },
+    {
+      "type": "ashby",
+      "company": "Lumai",
+      "token": "lumai"
+    },
+    {
+      "type": "ashby",
+      "company": "Morse Micro",
+      "token": "morse-micro"
+    },
+    {
+      "type": "lever",
+      "company": "Upscale AI",
+      "token": "upscale-ai"
     }
   ],
   "email": {
