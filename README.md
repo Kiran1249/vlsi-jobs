@@ -4,7 +4,7 @@ Scans 30+ chip companies for VLSI jobs and internships every 30 minutes on GitHu
 and publishes a phone-friendly website with GitHub Pages.
 
 - `scan_once.py` – one scan, then builds the website into `site/`
-- `.github/workflows/scan.yml` – runs it every 30 minutes; saved jobs live on the `data` branch
+- `.github/workflows/scan.yml` – runs it every 30 minutes; saved jobs live on the `saved` branch
 - `server.py` + `Start JobHunter.bat` – the full version that runs on your own PC
 
 Email alerts (optional): repository **Settings → Secrets and variables → Actions → New repository secret**

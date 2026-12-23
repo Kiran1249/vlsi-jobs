@@ -8,14 +8,14 @@ on:
     branches: [main]
 
 permissions:
-  contents: write                # save jobs.db to the 'data' branch
+  contents: write                # save jobs.db to the 'saved' branch
   pages: write                   # publish the website
   id-token: write
 
 jobs:
   # 1) Put the website online right away from the last saved jobs (about 1 minute)
   quick:
-    if: github.event_name != 'schedule'
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Load saved jobs
-        run: git fetch --depth=1 origin data:data && git show data:jobs.db > jobs.db || echo "no saved data yet"
+        run: git fetch --depth=1 origin saved:saved && git show saved:jobs.db > jobs.db
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -52,7 +52,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Load saved jobs
-        run: git fetch --depth=1 origin data:data && git show data:jobs.db > jobs.db || echo "no saved data yet, starting fresh"
+        run: git fetch --depth=1 origin saved:saved && git show saved:jobs.db > jobs.db
 
       - uses: actions/setup-python@v5
         with:
@@ -72,10 +72,10 @@ jobs:
         run: |
           [ -f jobs.db ] || exit 0
           mkdir -p /tmp/data && cp jobs.db /tmp/data/ && cd /tmp/data
-          git init -q && git checkout -q -b data
+          git init -q && git checkout -q -b saved
           git add jobs.db
           git -c user.name="job-hunter-bot" -c user.email="job-hunter-bot@users.noreply.github.com" commit -qm "Saved jobs $(date -u +%FT%TZ)"
-          git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" saved
 
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -95,7 +95,7 @@ jobs:
   keepalive:
     # GitHub pauses scheduled workflows after 60 days without a commit to main.
     # Once a month this adds an empty commit so the scans never stop.
-    if: github.event_name == 'schedule'
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

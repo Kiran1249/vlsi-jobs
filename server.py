@@ -206,17 +206,21 @@ def wd_json(url, body=None, tries=5):
     for attempt in range(tries):
         with wd_lock:
             slot = max(time.time(), wd_pace["next"])
-            wd_pace["next"] = slot + WD_GAP
+            wd_pace["next"] = slot + wd_pace["gap"]
         if wd_pace["deadline"] and slot > wd_pace["deadline"]:
             raise OutOfTime("time limit reached")
         time.sleep(max(0, slot - time.time()))
         try:
-            return http_json(url, body, tries=1)
+            out = http_json(url, body, tries=1)
+            with wd_lock:
+                wd_pace["gap"] = max(WD_GAP, wd_pace["gap"] * 0.97)
+            return out
         except urllib.error.HTTPError as e:
             if e.code not in (429, 500, 502, 503) or attempt == tries - 1:
                 raise
             with wd_lock:  # everyone backs off together
                 wd_pace["next"] = max(wd_pace["next"], time.time() + cooldown)
+                wd_pace["gap"] = min(6.0, wd_pace["gap"] * 1.3)  # refused: slow down, then speed up gradually
             cooldown = min(cooldown * 2, 40)
 
 
@@ -225,7 +229,7 @@ def fetch_workday(src, cfg):
     api = f"{base}/wday/cxs/{src['tenant']}/{src['site']}/jobs"
     seen = {}
     # global searches (2 pages) + searches biased to your preferred locations (1 page)
-    deep = {"vlsi", "asic", "intern", "internship"}  # broad terms get a 2nd page of results
+    deep = set() if cfg.get("light_scan") else {"vlsi", "asic", "intern", "internship"}  # broad terms get a 2nd page of results
     queries = [(t, 2 if t.lower() in deep else 1) for t in cfg["search_terms"]]
     queries += [(f"{t} {loc}", 1) for loc in cfg.get("preferred_locations", []) for t in cfg["search_terms"]]
     errors, late = [], []
@@ -319,11 +323,11 @@ WD_PARALLEL = 3  # requests at once to one company's Workday site
 WD_COMPANIES = 2  # Workday companies scanned at the same time
 WD_GAP = 1.3  # seconds between Workday requests, all companies together
 wd_lock = threading.Lock()
-wd_pace = {"next": 0.0, "deadline": None}  # deadline: stop asking Workday after this time (cloud scans)
+wd_pace = {"next": 0.0, "gap": WD_GAP, "deadline": None}  # deadline: stop asking Workday after this time (cloud scans)
 CLOSED_CHECKS = 10  # older Workday jobs re-checked per company per scan
 
 
-def close_missing(src, jobs, now):
+def close_missing(src, jobs, now, light=False):
     """Mark jobs that were taken down. Returns how many were closed."""
     name, fetched = src["company"], {j["id"] for j in jobs}
     if not fetched:  # an empty answer is more likely a glitch than every job closing at once
@@ -337,7 +341,7 @@ def close_missing(src, jobs, now):
         closed = [r["id"] for r in missing]
     else:  # Workday searches show only the top results, so ask about each older job directly
         root = f"https://{src['tenant']}.{src['wd']}.myworkdayjobs.com"
-        for r in missing[:CLOSED_CHECKS]:
+        for r in missing[:3 if light else CLOSED_CHECKS]:
             path = r["url"].split(f"/en-US/{src['site']}", 1)[-1]
             try:
                 info = wd_json(f"{root}/wday/cxs/{src['tenant']}/{src['site']}{path}").get("jobPostingInfo")
@@ -680,7 +684,7 @@ def run_refresh():
                                         (j["id"], src["type"], name, j["title"], j["location"], j["url"],
                                          j["posted"] or now[:10], now, now, info["score"], info["category"], info["level"],
                                          d["exp_min"], d["exp_max"], d["pay"], d["details_at"], wp))
-                closed = close_missing(src, jobs, now)
+                closed = close_missing(src, jobs, now, cfg.get("light_scan"))
                 done_at[name] = now
                 state["sources"][name] = {"ok": True, "fetched": len(jobs), "matched": kept, "closed": closed,
                                           "secs": round(time.time() - t0, 1), "at": now, "error": ""}

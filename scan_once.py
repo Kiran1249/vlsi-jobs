@@ -61,6 +61,9 @@ def main():
     auto = merge_discovered(cfg)
     if auto:
         print("auto-added companies:", ", ".join(auto))
+    # GitHub's shared servers get fewer Workday requests, so read less per company and reach more companies
+    cfg["light_scan"] = True
+    cfg["details_per_scan"] = 8
     em = cfg.setdefault("email", {})
     user, pw = os.environ.get("GMAIL_USER", "").strip(), os.environ.get("GMAIL_APP_PASSWORD", "").replace(" ", "")
     if user and pw:
