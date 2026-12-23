@@ -465,6 +465,7 @@ function expPill(j){
   const tip = m>=3 ? 'This job asks for experience, so it is hard to get as a fresher' : 'Years of experience the job asks for';
   return `<span class="pill ${cls}" title="${tip}">🧑‍💻 ${txt} exp</span>`;
 }
+function closedPill(j){ return j.closed_at ? '<span class="pill bad" title="The company took this job down">Closed</span>' : ''; }
 function wpPill(j){
   if(j.workplace==='Remote') return `<span class="pill wfh" title="Work from home">🏠 Remote</span>`;
   if(j.workplace==='Hybrid') return `<span class="pill hyb" title="Some days at home, some in the office">🏠🏢 Hybrid</span>`;
@@ -494,7 +495,7 @@ function card(j){
         ${j.status==='applied'&&j.applied_at?`<span class="tag" style="background:rgba(52,211,153,.12);color:var(--good)">applied ${ago(j.applied_at)}</span>`:''}
       </div>
     </div>
-    <div class="side">${wpPill(j)}${expPill(j)}${payPill(j)}</div>
+    <div class="side">${closedPill(j)}${wpPill(j)}${expPill(j)}${payPill(j)}</div>
     <div class="acts">
       <span class="fit" style="${fitColor(j.score)}" title="How well the title fits a fresh VLSI M.Tech">${j.score}% fit</span>
       <button class="ib ${j.status==='saved'?'on-saved':''}" title="Save" onclick="setStatus('${esc(j.id)}','${j.status==='saved'?'seen':'saved'}')">★</button>
@@ -518,7 +519,8 @@ async function markSeen(){ jobs.forEach(j=>{if(j.status==='new')j.status='seen'}
 async function refreshNow(){ await api('/api/refresh',{}); setTimeout(poll,800); }
 
 async function loadJobs(){
-  jobs = await api('/api/jobs');
+  // jobs that were taken down disappear, unless you saved or applied to them
+  jobs = (await api('/api/jobs')).filter(j => !j.closed_at || j.status==='saved' || j.status==='applied');
   const cos = [...new Set(jobs.map(j=>j.company))].sort();
   const cur = $('fCompany').value;
   $('fCompany').innerHTML = '<option value="">All companies</option>' + cos.map(c=>`<option ${c===cur?'selected':''}>${esc(c)}</option>`).join('');

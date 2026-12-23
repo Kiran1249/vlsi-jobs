@@ -1,6 +1,6 @@
 # VLSI Job Hunter
 
-Scans 24 chip companies for VLSI jobs and internships every 30 minutes on GitHub's free servers
+Scans 30+ chip companies for VLSI jobs and internships every 30 minutes on GitHub's free servers
 and publishes a phone-friendly website with GitHub Pages.
 
 - `scan_once.py` – one scan, then builds the website into `site/`

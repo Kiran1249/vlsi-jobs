@@ -65,7 +65,7 @@ def init_db():
         con.execute("CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY, v TEXT)")
         cols = {r["name"] for r in con.execute("PRAGMA table_info(jobs)")}
         for col, typ in (("applied_at", "TEXT"), ("exp_min", "INTEGER"), ("exp_max", "INTEGER"),
-                         ("pay", "TEXT"), ("details_at", "TEXT"), ("workplace", "TEXT")):
+                         ("pay", "TEXT"), ("details_at", "TEXT"), ("workplace", "TEXT"), ("closed_at", "TEXT")):
             if col not in cols:
                 con.execute(f"ALTER TABLE jobs ADD COLUMN {col} {typ}")
 
@@ -196,11 +196,28 @@ def rel_posted(text):
 
 
 # ---------------------------------------------------------------- fetchers
-def wd_json(url, body=None):
-    with WD_GATE:
-        out = http_json(url, body)
-        time.sleep(0.25)  # gentle pacing keeps Workday from throttling us
-        return out
+class OutOfTime(Exception):
+    """The scan's time limit was reached; the rest is done in the next scan."""
+
+
+def wd_json(url, body=None, tries=5):
+    """All Workday requests share one steady queue: its limit (about 50 a minute) is per computer, not per company."""
+    cooldown = 8
+    for attempt in range(tries):
+        with wd_lock:
+            slot = max(time.time(), wd_pace["next"])
+            wd_pace["next"] = slot + WD_GAP
+        if wd_pace["deadline"] and slot > wd_pace["deadline"]:
+            raise OutOfTime("time limit reached")
+        time.sleep(max(0, slot - time.time()))
+        try:
+            return http_json(url, body, tries=1)
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 500, 502, 503) or attempt == tries - 1:
+                raise
+            with wd_lock:  # everyone backs off together
+                wd_pace["next"] = max(wd_pace["next"], time.time() + cooldown)
+            cooldown = min(cooldown * 2, 40)
 
 
 def fetch_workday(src, cfg):
@@ -211,7 +228,7 @@ def fetch_workday(src, cfg):
     deep = {"vlsi", "asic", "intern", "internship"}  # broad terms get a 2nd page of results
     queries = [(t, 2 if t.lower() in deep else 1) for t in cfg["search_terms"]]
     queries += [(f"{t} {loc}", 1) for loc in cfg.get("preferred_locations", []) for t in cfg["search_terms"]]
-    errors = []
+    errors, late = [], []
 
     def search(q):
         term, pages = q
@@ -219,6 +236,9 @@ def fetch_workday(src, cfg):
         for page in range(pages):
             try:
                 res = wd_json(api, {"appliedFacets": {}, "limit": 20, "offset": page * 20, "searchText": term})
+            except OutOfTime:
+                late.append(term)
+                break
             except Exception:  # one busy/failed search shouldn't lose the whole company
                 errors.append(term)
                 break
@@ -226,7 +246,6 @@ def fetch_workday(src, cfg):
             found += posts
             if len(posts) < 20:
                 break
-            time.sleep(0.2)
         return found
 
     # a few searches at once per company (Workday slows down past that)
@@ -246,6 +265,8 @@ def fetch_workday(src, cfg):
                 }
     # Open each relevant job once to read its description: real cities (Workday shows
     # "3 Locations"), years of experience asked for, and posted pay. Cached in the db.
+    if late and not seen:
+        raise OutOfTime()
     if errors and len(errors) == len(queries):
         raise RuntimeError("all searches failed (site busy, will retry next scan)")
     rx = (kw_regex(cfg["title_keywords"]), kw_regex(cfg.get("exclude_keywords", [])))
@@ -273,7 +294,6 @@ def fetch_workday(src, cfg):
                 j["location"] = "; ".join(l for l in locs if l) or j["location"]
             j.update(describe(info.get("jobDescription", ""), location=j["location"],
                               workplace_hint=info.get("remoteType") or ""))
-            time.sleep(0.15)
         except Exception:
             pass
 
@@ -296,7 +316,44 @@ def describe(text, pay_hint="", location="", workplace_hint=""):
 
 MULTI_LOC = re.compile(r"^\d+ Locations$")
 WD_PARALLEL = 3  # requests at once to one company's Workday site
-WD_GATE = threading.Semaphore(4)  # Workday rate-limits per computer: at most 4 requests in flight overall
+WD_COMPANIES = 2  # Workday companies scanned at the same time
+WD_GAP = 1.3  # seconds between Workday requests, all companies together
+wd_lock = threading.Lock()
+wd_pace = {"next": 0.0, "deadline": None}  # deadline: stop asking Workday after this time (cloud scans)
+CLOSED_CHECKS = 10  # older Workday jobs re-checked per company per scan
+
+
+def close_missing(src, jobs, now):
+    """Mark jobs that were taken down. Returns how many were closed."""
+    name, fetched = src["company"], {j["id"] for j in jobs}
+    if not fetched:  # an empty answer is more likely a glitch than every job closing at once
+        return 0
+    with db_lock, db() as con:
+        old = con.execute("SELECT id, url FROM jobs WHERE company=? AND source=? AND closed_at IS NULL ORDER BY last_seen",
+                          (name, src["type"])).fetchall()
+    missing = [r for r in old if r["id"] not in fetched]
+    closed, alive = [], []
+    if src["type"] != "workday":  # these feeds list every open job, so missing means taken down
+        closed = [r["id"] for r in missing]
+    else:  # Workday searches show only the top results, so ask about each older job directly
+        root = f"https://{src['tenant']}.{src['wd']}.myworkdayjobs.com"
+        for r in missing[:CLOSED_CHECKS]:
+            path = r["url"].split(f"/en-US/{src['site']}", 1)[-1]
+            try:
+                info = wd_json(f"{root}/wday/cxs/{src['tenant']}/{src['site']}{path}").get("jobPostingInfo")
+                if info:
+                    alive.append(r["id"])
+            except urllib.error.HTTPError as e:
+                if e.code in (404, 410):
+                    closed.append(r["id"])
+            except OutOfTime:
+                break
+            except Exception:
+                pass
+    with db_lock, db() as con:
+        con.executemany("UPDATE jobs SET closed_at=? WHERE id=?", [(now, i) for i in closed])
+        con.executemany("UPDATE jobs SET last_seen=? WHERE id=?", [(now, i) for i in alive])
+    return len(closed)
 
 
 def known_details(job_id):
@@ -580,6 +637,7 @@ def run_refresh():
         new_jobs = []
         state["progress"] = f"0/{len(sources)} · companies"
         pending = {s["company"] for s in sources}
+        done_at = json.loads(meta_get("source_done") or "{}")  # when each company was last scanned
 
         def one(src):
             name = src["company"]
@@ -604,7 +662,7 @@ def run_refresh():
                         info["score"] = adjust_for_experience(info["score"], exp_for_score, info["level"])
                         row = con.execute("SELECT id FROM jobs WHERE id=?", (j["id"],)).fetchone()
                         if row:
-                            con.execute("""UPDATE jobs SET last_seen=?, title=?, location=?, score=?, category=?, level=?,
+                            con.execute("""UPDATE jobs SET closed_at=NULL, last_seen=?, title=?, location=?, score=?, category=?, level=?,
                                            exp_min=CASE WHEN ? IS NULL THEN exp_min ELSE ? END,
                                            exp_max=CASE WHEN ? IS NULL THEN exp_max ELSE ? END,
                                            pay=CASE WHEN ? IS NULL THEN pay ELSE ? END,
@@ -622,8 +680,13 @@ def run_refresh():
                                         (j["id"], src["type"], name, j["title"], j["location"], j["url"],
                                          j["posted"] or now[:10], now, now, info["score"], info["category"], info["level"],
                                          d["exp_min"], d["exp_max"], d["pay"], d["details_at"], wp))
-                state["sources"][name] = {"ok": True, "fetched": len(jobs), "matched": kept,
+                closed = close_missing(src, jobs, now)
+                done_at[name] = now
+                state["sources"][name] = {"ok": True, "fetched": len(jobs), "matched": kept, "closed": closed,
                                           "secs": round(time.time() - t0, 1), "at": now, "error": ""}
+            except OutOfTime:
+                state["sources"][name] = {"ok": False, "fetched": 0, "matched": 0, "secs": 0, "at": now,
+                                          "error": "Not reached this time, goes first in the next scan"}
             except Exception as e:  # keep going if one company fails
                 state["sources"][name] = {"ok": False, "fetched": 0, "matched": 0,
                                           "secs": round(time.time() - t0, 1), "at": now, "error": str(e)[:200]}
@@ -636,9 +699,15 @@ def run_refresh():
                 state["progress"] = (f"{counter['done']}/{len(sources)} · waiting on " + ", ".join(left[:3])
                                      + (f" +{len(left) - 3} more" if len(left) > 3 else "")) if left else f"{counter['done']}/{len(sources)}"
 
-        with ThreadPoolExecutor(max_workers=max(1, len(sources))) as pool:
-            # quick API boards first so results appear fast, slow Workday sites after
-            list(pool.map(one, sorted(sources, key=lambda s: s["type"] == "workday")))
+        # quick boards all at once; Workday two at a time, longest-waiting company first
+        quick = [s for s in sources if s["type"] != "workday"]
+        slow = sorted((s for s in sources if s["type"] == "workday"), key=lambda s: done_at.get(s["company"], ""))
+        with ThreadPoolExecutor(max_workers=10) as a, ThreadPoolExecutor(max_workers=WD_COMPANIES) as b:
+            for s in quick:
+                a.submit(one, s)
+            for s in slow:
+                b.submit(one, s)
+        meta_set("source_done", json.dumps(done_at))
         state["last_run"] = now
         state["last_new"] = counter["new"]
         print(f"[{now}] refresh done, {counter['new']} new jobs")

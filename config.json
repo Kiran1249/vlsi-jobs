@@ -294,6 +294,13 @@
       "type": "lever",
       "company": "Upscale AI",
       "token": "upscale-ai"
+    },
+    {
+      "type": "workday",
+      "company": "Cisco",
+      "tenant": "cisco",
+      "wd": "wd5",
+      "site": "Cisco_Careers"
     }
   ],
   "email": {
@@ -309,5 +316,6 @@
     "instant": true,
     "daily": true,
     "daily_time": "09:00"
-  }
+  },
+  "details_per_scan": 25
 }

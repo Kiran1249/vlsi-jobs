@@ -17,6 +17,7 @@ import shutil
 import sys
 import tempfile
 import threading
+import time
 import traceback
 from datetime import datetime, timedelta, timezone
 
@@ -26,7 +27,7 @@ import server  # noqa: E402
 
 SITE = os.path.join(ROOT, "site")
 JOB_FIELDS = ("id", "source", "company", "title", "location", "url", "posted", "first_seen", "last_seen",
-              "score", "category", "level", "exp_min", "exp_max", "pay", "details_at", "workplace")
+              "score", "category", "level", "exp_min", "exp_max", "pay", "details_at", "workplace", "closed_at")
 
 
 def merge_discovered(cfg):
@@ -76,6 +77,8 @@ def main():
     started = datetime.now(timezone.utc)
     # Stop after the time budget: slow companies carry on in the next scan
     budget = float(os.environ.get("SCAN_BUDGET_MINUTES", "0")) * 60
+    if budget:  # stop asking the slow sites a little earlier, so the scan ends cleanly and emails still go out
+        server.wd_pace["deadline"] = time.time() + budget * 0.8
     t = threading.Thread(target=server.run_refresh, daemon=True)
     t.start()
     t.join(budget or None)

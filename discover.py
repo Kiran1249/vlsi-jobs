@@ -12,6 +12,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
@@ -75,6 +76,9 @@ def known_keys(sources):
     return keys
 
 
+WORKDAY_PER_DAY = 40  # Workday limits requests, so only some guesses are tried each day
+
+
 def discover(sources, min_vlsi=1, workers=12):
     """Probe candidates that aren't scanned yet. Returns a list of new source dicts."""
     known = known_keys(sources)
@@ -92,17 +96,24 @@ def discover(sources, min_vlsi=1, workers=12):
             if ("workday", tenant.lower()) not in known:
                 tasks.append((name, {"type": "workday", "company": name, "tenant": tenant, "wd": w, "site": site}))
 
+    wd = [t for t in tasks if t[1]["type"] == "workday"]
+    if len(wd) > WORKDAY_PER_DAY:
+        start = (int(time.time() // 86400) * WORKDAY_PER_DAY) % len(wd)
+        wd = (wd + wd)[start:start + WORKDAY_PER_DAY]
+    boards = [t for t in tasks if t[1]["type"] != "workday"]
+
     def run(t):
         name, src = t
         if src["type"] == "workday":
+            time.sleep(1.3)
             r = probe_workday(src["tenant"], src["wd"], src["site"])
         else:
             r = probe_board(src["type"], src["token"])
         return name, src, r
 
     found = {}
-    with ThreadPoolExecutor(max_workers=workers) as ex:
-        for name, src, r in ex.map(run, tasks):
+    with ThreadPoolExecutor(max_workers=workers) as ex, ThreadPoolExecutor(max_workers=1) as slow:
+        for name, src, r in [*ex.map(run, boards), *slow.map(run, wd)]:
             if r and len(r[1]) >= min_vlsi and name not in found:
                 found[name] = (src, r)
     return found
