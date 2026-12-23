@@ -1,0 +1,105 @@
+name: Scan jobs
+
+on:
+  workflow_dispatch:             # "Run workflow" button on the Actions tab
+  push:
+    branches: [main]
+
+permissions:
+  contents: write                # save jobs.db to the 'saved' branch
+  pages: write                   # publish the website
+  id-token: write
+
+jobs:
+  # 1) Put the website online right away from the last saved jobs (about 1 minute)
+  quick:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Load saved jobs
+        run: git fetch --depth=1 origin saved:saved && git show saved:jobs.db > jobs.db
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scan_once.py --site-only
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+          name: quick-site
+      - id: deploy
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: quick-site
+
+  # 2) The real scan (stops itself after SCAN_BUDGET_MINUTES)
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:
+      group: scan
+      cancel-in-progress: false  # never run two scans at once
+    env:
+      TZ: Asia/Kolkata           # daily summary time is Indian time
+      SCAN_EVERY_MINUTES: "30"
+      SCAN_BUDGET_MINUTES: "20"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Load saved jobs
+        run: git fetch --depth=1 origin saved:saved && git show saved:jobs.db > jobs.db
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Scan companies
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          ALERT_TO: ${{ secrets.ALERT_TO }}
+        run: python scan_once.py
+
+      - name: Save jobs
+        if: always()
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          [ -f jobs.db ] || exit 0
+          mkdir -p /tmp/data && cp jobs.db /tmp/data/ && cd /tmp/data
+          git init -q && git checkout -q -b saved
+          git add jobs.db
+          git -c user.name="job-hunter-bot" -c user.email="job-hunter-bot@users.noreply.github.com" commit -qm "Saved jobs $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" saved
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  publish:
+    needs: [quick, scan]
+    if: always() && needs.scan.result == 'success'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+  keepalive:
+    # GitHub pauses scheduled workflows after 60 days without a commit to main.
+    # Once a month this adds an empty commit so the scans never stop.
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          last=$(git log -1 --format=%ct)
+          if [ $(( $(date +%s) - last )) -gt $(( 30 * 86400 )) ]; then
+            git -c user.name="job-hunter-bot" -c user.email="job-hunter-bot@users.noreply.github.com" commit --allow-empty -qm "Keep scheduled scans running"
+            git push -q
+          fi

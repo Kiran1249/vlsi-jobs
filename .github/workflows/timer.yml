@@ -1,0 +1,17 @@
+name: Timer
+
+# GitHub only runs timers from the default branch. This one starts the real scan on main.
+on:
+  schedule:
+    - cron: "7,37 * * * *"      # every 30 minutes, off the busy full hour
+
+permissions:
+  actions: write
+
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh workflow run scan.yml --ref main --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
